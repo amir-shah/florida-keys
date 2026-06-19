@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Florida Keys — A National Parks Road Trip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+  :root{
+    --deep:#0A4A5C; --deeper:#063340; --teal:#17859B; --sea:#5FC2C0; --seal:#E4F4F1;
+    --coral:#FF7A59; --corald:#E85D3C; --ink:#10323C; --slate:#5B7079;
+    --paper:#FBF7EF; --mm:#1E6B3A; --glade:#2C7A4B;
+    --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{font-family:var(--sans);background:var(--deeper);color:var(--ink);overflow:hidden}
+
+  /* ---------- deck shell ---------- */
+  #deck{position:fixed;inset:0}
+  .slide{position:absolute;inset:0;opacity:0;visibility:hidden;
+    display:grid;place-items:safe center;overflow:auto;
+    transition:opacity .6s ease, transform .6s ease;transform:translateY(14px)}
+  .slide.active{opacity:1;visibility:visible;transform:none;z-index:2}
+  .wrap{width:min(1180px,92vw);margin:auto;padding:clamp(1.2rem,4vh,3rem) 0 clamp(3.8rem,8vh,5rem)}
+
+  /* ---------- type ---------- */
+  .eyebrow{font-size:clamp(.7rem,1.1vw,.82rem);font-weight:700;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--corald);display:flex;align-items:center;gap:.5em}
+  .slide.hero .eyebrow{color:var(--sea)}
+  h1{font-family:var(--serif);font-weight:900;line-height:.98;letter-spacing:-.01em;
+    font-size:clamp(2.7rem,7vw,5.4rem)}
+  h2{font-family:var(--serif);font-weight:700;line-height:1.02;letter-spacing:-.01em;
+    font-size:clamp(1.9rem,4.2vw,3.1rem);color:var(--ink)}
+  .slide.hero h2{color:#fff}
+  .lede{font-size:clamp(1rem,1.5vw,1.18rem);line-height:1.5;color:var(--slate);max-width:60ch}
+  .slide.hero .lede{color:#D8EEEB}
+  .sub{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--teal);
+    font-size:clamp(1.05rem,1.8vw,1.35rem)}
+
+  /* ---------- hero slides ---------- */
+  .slide.hero{color:#fff}
+  .hero-bg{position:absolute;inset:0;z-index:0;background:
+     linear-gradient(120deg,var(--deeper) 0%, var(--deep) 60%, var(--teal) 120%)}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.55}
+  .hero-scrim{position:absolute;inset:0;z-index:1;background:
+     linear-gradient(90deg, rgba(6,51,64,.92) 0%, rgba(6,51,64,.66) 42%, rgba(6,51,64,.18) 100%),
+     linear-gradient(0deg, rgba(6,51,64,.7) 0%, rgba(6,51,64,0) 38%)}
+  .slide.hero .wrap{position:relative;z-index:2}
+  .sun{position:absolute;border-radius:50%;z-index:1}
+
+  /* ---------- chips ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.7rem}
+  .chip{background:rgba(255,255,255,.08);border:1px solid rgba(95,194,192,.5);
+    border-radius:.7rem;padding:.55rem .9rem;display:flex;align-items:baseline;gap:.45rem;backdrop-filter:blur(4px)}
+  .chip b{font-size:1.15rem;color:#fff;font-weight:700}
+  .chip span{font-size:.8rem;color:var(--sea)}
+  .chip.star{background:var(--coral);border-color:var(--coral)}
+  .chip.star b,.chip.star span{color:#fff}
+
+  /* ---------- mile marker badge ---------- */
+  .mm{background:var(--mm);color:#fff;border:2px solid #fff;border-radius:.4rem;
+    width:3rem;text-align:center;padding:.18rem 0 .28rem;line-height:1;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+  .mm small{display:block;font-size:.42rem;letter-spacing:.18em;color:#CFEAD7}
+  .mm b{font-size:1.05rem;font-weight:700}
+
+  /* ---------- generic cards ---------- */
+  .cards{display:grid;gap:1.1rem;margin-top:1.6rem}
+  .c3{grid-template-columns:repeat(3,1fr)}
+  .c2{grid-template-columns:repeat(2,1fr)}
+  .card{background:#fff;border-radius:1rem;overflow:hidden;
+    box-shadow:0 10px 30px rgba(10,46,56,.12);display:flex;flex-direction:column}
+  .card.hl{outline:3px solid var(--coral);outline-offset:-3px}
+  .ph{position:relative;height:clamp(8rem,18vh,11rem);
+    background:linear-gradient(135deg,var(--teal),var(--sea))}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .ph .tag{position:absolute;top:.7rem;left:.7rem;background:rgba(6,51,64,.82);color:#fff;
+    font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    padding:.3rem .55rem;border-radius:.4rem;backdrop-filter:blur(3px)}
+  .ph .tag.star{background:var(--coral)}
+  .card-body{padding:1rem 1.1rem 1.15rem}
+  .card-body h3{font-family:var(--serif);font-size:1.35rem;font-weight:700;color:var(--ink)}
+  .meta{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--teal);margin:.2rem 0 .5rem}
+  .card.hl .meta{color:var(--corald)}
+  .card-body p{font-size:.92rem;line-height:1.45;color:var(--slate)}
+
+  /* ---------- split (photo + content) ---------- */
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center;margin-top:1.4rem}
+  .split .photo{border-radius:1.1rem;overflow:hidden;height:clamp(13rem,46vh,24rem);
+    background:linear-gradient(135deg,var(--teal),var(--sea));box-shadow:0 18px 40px rgba(10,46,56,.22)}
+  .split .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .infolist{list-style:none;display:flex;flex-direction:column;gap:.95rem;margin-top:1.3rem}
+  .infolist li{display:flex;gap:.9rem;align-items:flex-start}
+  .infolist .ic{flex:0 0 auto;width:2.5rem;height:2.5rem;border-radius:50%;display:grid;place-items:center;
+    color:#fff;font-size:1rem;background:var(--teal)}
+  .infolist .ic.g{background:var(--glade)} .infolist .ic.c{background:var(--coral)}
+  .infolist h4{font-size:1rem;color:var(--ink);font-weight:700;margin-bottom:.12rem}
+  .infolist h4 span{color:var(--corald);font-weight:700;margin-right:.4rem}
+  .infolist p{font-size:.88rem;color:var(--slate);line-height:1.42}
+
+  /* ---------- route rail ---------- */
+  .rail{display:grid;grid-template-columns:repeat(6,1fr);margin-top:2.4rem;position:relative}
+  .rail::before{content:"";position:absolute;left:8%;right:25%;top:2.4rem;height:3px;
+    background:var(--sea);z-index:0}
+  .rail::after{content:"";position:absolute;right:8%;width:9%;top:2.4rem;height:3px;z-index:0;
+    background:repeating-linear-gradient(90deg,var(--coral) 0 8px,transparent 8px 16px)}
+  .node{position:relative;z-index:1;text-align:center;padding:0 .3rem}
+  .dot{width:4.4rem;height:4.4rem;border-radius:50%;margin:0 auto;display:grid;place-items:center;
+    color:#fff;font-size:1.4rem;box-shadow:0 8px 18px rgba(10,46,56,.18);position:relative}
+  .node.sm .dot{width:3.5rem;height:3.5rem;font-size:1.1rem;margin-top:.45rem}
+  .node .star{position:absolute;top:-2px;right:6px;background:var(--coral);color:#fff;
+    width:1.3rem;height:1.3rem;border-radius:50%;font-size:.62rem;display:grid;place-items:center;border:2px solid var(--paper)}
+  .node .nm{font-weight:700;font-size:.86rem;color:var(--ink);margin-top:.7rem;line-height:1.15}
+  .node.sm .nm{color:var(--slate)}
+  .node .nt{font-size:.72rem;margin-top:.2rem;color:var(--slate)}
+  .node.park .nt,.node.chill .nt{color:var(--corald)}
+
+  /* ---------- outings strip ---------- */
+  .outings{margin-top:1.5rem;background:var(--deep);border-radius:1rem;padding:1.1rem 1.3rem;color:#fff;
+    box-shadow:0 12px 30px rgba(10,46,56,.25)}
+  .outings .t{color:var(--sea);font-weight:700;font-size:.95rem;margin-bottom:.7rem}
+  .outings .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+  .outings .o{display:flex;align-items:center;gap:.6rem}
+  .outings .o .oi{width:2.1rem;height:2.1rem;border-radius:50%;background:var(--coral);color:#fff;
+    display:grid;place-items:center;font-size:.85rem;flex:0 0 auto}
+  .outings .o b{font-size:.85rem;display:block;font-weight:700}
+  .outings .o small{font-size:.72rem;color:#9FD3CF}
+
+  /* ---------- timeline + booking ---------- */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1.5rem;align-items:start}
+  .label{font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-size:.78rem;margin-bottom:1rem}
+  .tl{list-style:none;position:relative;padding-left:1.4rem}
+  .tl::before{content:"";position:absolute;left:.42rem;top:.4rem;bottom:.4rem;width:2px;background:var(--sea)}
+  .tl li{position:relative;padding:0 0 1.05rem .6rem}
+  .tl li::before{content:"";position:absolute;left:-1.12rem;top:.18rem;width:.78rem;height:.78rem;
+    border-radius:50%;background:var(--coral);box-shadow:0 0 0 3px var(--paper)}
+  .tl b{color:var(--ink);font-size:.95rem;margin-right:.5rem}
+  .tl span{color:var(--slate);font-size:.88rem}
+  .book{background:var(--deep);border-radius:1rem;padding:1.3rem 1.4rem;color:#fff;box-shadow:0 14px 34px rgba(10,46,56,.28)}
+  .book .t{color:var(--sea);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;margin-bottom:1rem}
+  .book li{list-style:none;display:flex;gap:.8rem;margin-bottom:.95rem;align-items:flex-start}
+  .book .bi{color:var(--coral);font-size:1rem;margin-top:.12rem;flex:0 0 1.3rem}
+  .book p{font-size:.86rem;color:#E5F4F2;line-height:1.4}
+
+  /* ---------- table ---------- */
+  .tbl{width:100%;border-collapse:separate;border-spacing:0 0;margin-top:1.5rem;
+    border-radius:.8rem;overflow:hidden;box-shadow:0 12px 30px rgba(10,46,56,.12)}
+  .tbl th{background:var(--deep);color:#fff;text-align:left;padding:.85rem 1rem;font-size:.92rem;font-weight:700}
+  .tbl td{background:#fff;padding:.8rem 1rem;font-size:.9rem;color:var(--slate);border-top:1px solid #EEF6F4}
+  .tbl td.p{font-family:var(--serif);font-weight:700;font-size:1rem}
+  .pe{color:var(--glade)} .pb{color:var(--teal)} .pd{color:var(--corald)}
+  .footnote{margin-top:1.3rem;background:var(--seal);border-radius:.8rem;padding:.9rem 1.1rem;
+    display:flex;gap:.8rem;align-items:center;font-size:.9rem;color:var(--slate)}
+  .footnote .fi{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--coral);color:#fff;
+    display:grid;place-items:center;flex:0 0 auto}
+  .footnote b{color:var(--ink)}
+  .statcol{display:flex;flex-direction:column;gap:1rem;margin-top:1.3rem}
+  .stat{background:#fff;border-radius:1rem;padding:1rem 1.2rem;box-shadow:0 10px 28px rgba(10,46,56,.1);
+    display:flex;align-items:center;gap:1.1rem}
+  .stat .big{font-family:var(--serif);font-weight:900;font-size:clamp(2rem,4vw,2.7rem);line-height:1;
+    flex:0 0 auto;min-width:3.6rem;text-align:center}
+  .stat .lbl{font-size:.9rem;color:var(--slate);line-height:1.35}
+  .stat .lbl b{color:var(--ink)}
+
+  /* ---------- light slide bg ---------- */
+  .slide.light{background:var(--paper)}
+  .slide.tint{background:var(--seal)}
+
+  /* ---------- nav UI ---------- */
+  .nav{position:fixed;z-index:30;bottom:1.1rem;left:50%;transform:translateX(-50%);
+    display:flex;align-items:center;gap:1rem;background:rgba(6,51,64,.82);backdrop-filter:blur(8px);
+    padding:.5rem .8rem;border-radius:2rem;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .nav button{background:none;border:none;color:#fff;cursor:pointer;font-size:1rem;width:2rem;height:2rem;
+    border-radius:50%;display:grid;place-items:center;transition:background .2s}
+  .nav button:hover{background:rgba(255,255,255,.16)}
+  .dots{display:flex;gap:.42rem}
+  .dots i{width:.5rem;height:.5rem;border-radius:50%;background:rgba(255,255,255,.32);cursor:pointer;transition:.2s}
+  .dots i.on{background:var(--coral);transform:scale(1.35)}
+  #counter{color:#fff;font-size:.78rem;font-variant-numeric:tabular-nums;min-width:3.2rem;text-align:center;letter-spacing:.05em}
+  .progress{position:fixed;top:0;left:0;height:3px;background:var(--coral);z-index:31;width:0;transition:width .5s ease}
+  .hint{position:fixed;bottom:1.15rem;right:1.2rem;z-index:30;color:#fff;opacity:.5;font-size:.72rem;
+    background:rgba(6,51,64,.6);padding:.3rem .6rem;border-radius:1rem}
+
+  @media (max-width:820px){
+    .c3,.c2,.duo,.split,.outings .grid{grid-template-columns:1fr}
+    .split .photo{height:14rem}
+    .rail{grid-template-columns:repeat(3,1fr);gap:1.6rem 0}
+    .rail::before,.rail::after{display:none}
+    .hint{display:none}
+    .slide{place-items:start}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .slide{transition:opacity .2s}
+    *{scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<div id="deck">
+
+  <!-- 1. TITLE -->
+  <section class="slide hero active">
+    <div class="hero-bg"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZMGM8f1g1fvccy9L5dtQFBk2X3tGDxvHBe2MCvsLSbmeRH42ByIrQSdFwC-C2Y9nwjkvnlgtD_WisC9U7LpbgISqgvuR301hAShqJToQmp1VMifJyq5ZPg-zYe_m7ga3P9yWAt2rEzIFhwP3Ts=s4800-w800-h600" alt="Seven Mile Bridge, Florida Keys" onerror="this.style.display='none'"></div>
+    <div class="hero-scrim"></div>
+    <div class="sun" style="width:230px;height:230px;top:-70px;right:60px;background:var(--teal)"></div>
+    <div class="sun" style="width:150px;height:150px;top:-25px;right:95px;background:var(--coral)"></div>
+    <div class="wrap">
+      <div class="eyebrow">A National Parks Road Trip · December 2026</div>
+      <h1 style="margin:.5rem 0 .9rem">The Florida Keys</h1>
+      <p class="lede">Three national parks down one highway — every mile building toward the crown jewel, Dry Tortugas.</p>
+      <div class="chips">
+        <div class="chip"><b>3</b><span>national parks</span></div>
+        <div class="chip"><b>8</b><span>days</span></div>
+        <div class="chip"><b>113</b><span>highway miles</span></div>
+        <div class="chip star"><b>★</b><span>finale: Fort Jefferson</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. THREE PARKS -->
+  <section class="slide light">
+    <div class="wrap">
+      <div class="eyebrow">The headliners</div>
+      <h2 style="margin:.4rem 0 .5rem">Three national parks, one road trip</h2>
+      <p class="lede">Two near the Miami end, then the whole week points toward the third — 70 miles past the last island.</p>
+      <div class="cards c3">
+        <div class="card">
+          <div class="ph"><span class="tag">Day 1 · drive-in</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZPRns-6LcV4D4VuUoiYQm3q68y1XvqBXdO_mwsLA8Rcycm8LNcREmyGJKGFX8xVlOpgEWy4bSwcJjd3yaJEUj_rv4gOE6ZrlCuHFjkgW7NDCHp9VLYtC7V48EZgDVzpD_4Gp9FPTTlSuBE6FQ=s4800-w800-h600" alt="Anhinga Trail, Everglades" onerror="this.style.display='none'"></div>
+          <div class="card-body"><h3>Everglades</h3><p>The largest subtropical wilderness in the U.S. Alligators and wading birds an arm's length off the boardwalk.</p></div>
+        </div>
+        <div class="card">
+          <div class="ph"><span class="tag">Day 2 · by boat</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZM97dJuFuQs-7Dh0egT5mpc_mqQKA4v8umeCEncnKTOzuLE4gkd1rr7VxwLs1fTsXMTJZ_l8kxhxtag6ely-C5HiItn2SI6FUxGUf3prKRe-r-5v_q7UyebJ8bUVCrgwK-gODQr3anFrJLqHrtuDdDQBg=s4800-w800-h600" alt="Boca Chita lighthouse, Biscayne" onerror="this.style.display='none'"></div>
+          <div class="card-body"><h3>Biscayne</h3><p>Ninety-five percent underwater — coral reefs, historic shipwrecks, and a lighthouse island reached by boat.</p></div>
+        </div>
+        <div class="card hl">
+          <div class="ph"><span class="tag star">★ Day 7 · the finale</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZM90I6JzEdDlbteO5oYUEpugrkFohqmC5nfNX7E3MUfFnO8xkUje4BzTWsdx0m5GsQZXdxfOCcnro2_Z1ikFiCGClkbHFvC76upgdHJ0rRU3prqvLm9L9t3UjELH4kQWsyM-_ynZe4_FokgS5Y7iH6FXA=s4800-w800-h600" alt="Fort Jefferson, Dry Tortugas" onerror="this.style.display='none'"></div>
+          <div class="card-body"><h3>Dry Tortugas</h3><div class="meta">The grand finale</div><p>A vast Civil War fort rising out of the turquoise, 70 miles past Key West.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ROUTE -->
+  <section class="slide light">
+    <div class="wrap">
+      <div class="eyebrow">The route</div>
+      <h2 style="margin:.4rem 0 .3rem">Down the highway, then out to sea</h2>
+      <div class="rail">
+        <div class="node park"><div class="dot" style="background:var(--glade)"><i class="fa-solid fa-tree"></i><span class="star"><i class="fa-solid fa-star"></i></span></div><div class="nm">Everglades NP</div><div class="nt">Homestead</div></div>
+        <div class="node park"><div class="dot" style="background:var(--teal)"><i class="fa-solid fa-ship"></i><span class="star"><i class="fa-solid fa-star"></i></span></div><div class="nm">Biscayne NP</div><div class="nt">Convoy Point</div></div>
+        <div class="node chill sm"><div class="dot" style="background:var(--coral)"><i class="fa-solid fa-umbrella-beach"></i></div><div class="nm">Resort anchor</div><div class="nt">2 chill nights</div></div>
+        <div class="node sm"><div class="dot" style="background:var(--sea)"><i class="fa-solid fa-person-swimming"></i></div><div class="nm">Lower Keys</div><div class="nt">Bahia Honda · Key deer</div></div>
+        <div class="node sm"><div class="dot" style="background:var(--teal)"><i class="fa-solid fa-bed"></i></div><div class="nm">Key West</div><div class="nt">Basecamp · MM 0</div></div>
+        <div class="node park"><div class="dot" style="background:var(--coral)"><i class="fa-solid fa-landmark"></i><span class="star"><i class="fa-solid fa-star"></i></span></div><div class="nm">Dry Tortugas NP</div><div class="nt">70 mi by sea</div></div>
+      </div>
+      <p class="lede" style="margin-top:2.2rem;font-style:italic">★ marks a national park. Days 1–2 hit the Miami-end parks, days 3–4 are pure resort downtime, then the run south and the Day 7 push to Fort Jefferson.</p>
+    </div>
+  </section>
+
+  <!-- 4. EVERGLADES -->
+  <section class="slide tint">
+    <div class="wrap">
+      <div class="eyebrow">Park 1 of 3 · Day 1</div>
+      <h2 style="margin:.35rem 0 .3rem">Everglades National Park</h2>
+      <p class="sub">The largest subtropical wilderness in America — right on the drive down from Miami</p>
+      <div class="split">
+        <ul class="infolist">
+          <li><div class="ic g"><i class="fa-solid fa-person-hiking"></i></div><div><h4><span>Do</span>Walk the Anhinga Trail</h4><p>A 0.8-mile boardwalk loop at Royal Palm where alligators, herons, and anhingas gather feet from the path — the most reliable wildlife viewing in the park.</p></div></li>
+          <li><div class="ic"><i class="fa-solid fa-car"></i></div><div><h4><span>Get in</span>Ernest F. Coe entrance, Homestead</h4><p>About halfway between Miami and the Keys (~37 mi from Key Largo). $30 per vehicle, or free with your park pass — and you'll want your own car.</p></div></li>
+          <li><div class="ic g"><i class="fa-solid fa-cloud-sun"></i></div><div><h4><span>Timing</span>Dry season is prime</h4><p>December–April brings cooler air, far fewer mosquitoes, and wildlife at the water. Then continue to Key Largo for the night.</p></div></li>
+        </ul>
+        <div class="photo"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZO6Xu8sudYY767TSiooYH0MgPvjwwFvgsdabqcLK3l3U8-igoijIWEIs-UfgcYo4aLCnYXBkxg_m44kKpCpBQIna-jmEhysthZwqUKX_USdxLir90dMBGgAImdTAAXObIZM4gkxGFpa5EcAQg=s4800-w800-h600" alt="Everglades boardwalk wildlife" onerror="this.style.display='none'"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. BISCAYNE -->
+  <section class="slide tint">
+    <div class="wrap">
+      <div class="eyebrow">Park 2 of 3 · Day 2</div>
+      <h2 style="margin:.35rem 0 .3rem">Biscayne National Park</h2>
+      <p class="sub">Ninety-five percent underwater — this one you explore by boat</p>
+      <div class="split">
+        <div class="photo"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZNgJoVTUg7iCMIaF2s5vh5yxbQYZdIij14l7v7_0HLBrkqfCCONvKe4JlUk1C2eURu7xK-Hh1yeSVfqKm8y-gr_pk2r1TAHslcDNwg8lc0q3_5KdH5857GWFcioUV0tCX2Jv4uJJXUyHRgkPOk=s4800-w800-h600" alt="Boca Chita Key, Biscayne National Park" onerror="this.style.display='none'"></div>
+        <ul class="infolist">
+          <li><div class="ic"><i class="fa-solid fa-map-location-dot"></i></div><div><h4><span>Start</span>Dante Fascell Visitor Center</h4><p>At Convoy Point, ~50 minutes from Miami. No entrance fee. Exhibits, rangers, and the launch point for every tour and paddle.</p></div></li>
+          <li><div class="ic c"><i class="fa-solid fa-person-swimming"></i></div><div><h4><span>Do</span>Book a Biscayne Institute tour</h4><p>Snorkel the reef and shipwrecks on the Maritime Heritage Trail, or cruise to Boca Chita Key's lighthouse. Reserve ahead — trips are small.</p></div></li>
+          <li><div class="ic"><i class="fa-solid fa-water"></i></div><div><h4><span>Short on time?</span>Convoy Point Jetty Trail</h4><p>A 0.8-mile bayfront walk with winter manatees often right off the seawall. Then drop south into Key Largo.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. RESORT & CHILL -->
+  <section class="slide light">
+    <div class="wrap">
+      <div class="eyebrow">Days 3–4 · Breathe</div>
+      <h2 style="margin:.35rem 0 .35rem">Resort &amp; chill</h2>
+      <p class="sub">A central base to do nothing — or everything, on your terms</p>
+      <div class="cards c3">
+        <div class="card hl">
+          <div class="ph"><span class="tag star">★ My pick</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZNaKbJlZ0F8UpfzBfbBFAzBhPNWF1EIxPajmuwkchKG2hZaEZ75aXGTDxn-RrpZL-VerJW2qgVDTz0wnZTdQSjROY6NI92Tk83ttf4Wg1XacNJKRmvUBsdxQhRB5nZ2MdBAElt5HY5iqxrhRU2izbkN6w=s4800-w800-h600" alt="Hawks Cay Resort" onerror="this.style.display='none'"></div>
+          <div class="card-body"><h3>Hawks Cay</h3><div class="meta">Duck Key · MM 61 · 4.1★</div><p>Saltwater lagoon, two pools, and villas big enough for the whole crew — and dead-center on the route.</p></div>
+        </div>
+        <div class="card">
+          <div class="ph"><span class="tag">4.4★</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZMNhpeQBg_hfaUWvJCjUGMvHbQKSzQdNrYcSurf-3Rv8mVBIU5dAcOoSN0XzKuMCYKYI6uWf_TXdzN5yZ46JJ8HjMfzEVXYq2zcBp2kllkg_aIL5xXROeFQjzeBhp_lzF7k3JrpXgs3mXbXqA=s4800-w800-h600" alt="Cheeca Lodge & Spa" onerror="this.style.display='none'"></div>
+          <div class="card-body"><h3>Cheeca Lodge</h3><div class="meta">Islamorada · MM 82</div><p>Upscale classic on 27 oceanfront acres — spa, fishing pier, and Camp Cheeca for the kids. Books up early.</p></div>
+        </div>
+        <div class="card">
+          <div class="ph"><span class="tag">4.4★</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZOVa52DO5etVFcEpA0LEJzO95oj8qkOMKkcboCLj0aQAysa1P4ARH5kii-0ZMZD82EdSUlYF6Ji9ABPP91ezBmNJiK1s6jh63SEoErsGFwgOa_vkdNB0g0rqpcwLQrPnyr1AD_eldiUCwJ73WelEyEuAQ=s4800-w800-h600" alt="Isla Bella Beach Resort" onerror="this.style.display='none'"></div>
+          <div class="card-body"><h3>Isla Bella</h3><div class="meta">Marathon · MM 47</div><p>Sleek and modern; every room oceanfront, with beach games and a sunset bar. Closest to the Dry Tortugas launch.</p></div>
+        </div>
+      </div>
+      <div class="outings">
+        <div class="t">Feel like doing something? All optional, all close by —</div>
+        <div class="grid">
+          <div class="o"><div class="oi"><i class="fa-solid fa-person-swimming"></i></div><div><b>Reef snorkel</b><small>Marine Sanctuary</small></div></div>
+          <div class="o"><div class="oi"><i class="fa-solid fa-fish"></i></div><div><b>Robbie's tarpon</b><small>Islamorada</small></div></div>
+          <div class="o"><div class="oi"><i class="fa-solid fa-anchor"></i></div><div><b>Turtle Hospital</b><small>Marathon</small></div></div>
+          <div class="o"><div class="oi"><i class="fa-solid fa-water"></i></div><div><b>Dolphin Center</b><small>Grassy Key</small></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. RUN SOUTH & KEY WEST -->
+  <section class="slide light">
+    <div class="wrap">
+      <div class="eyebrow">Days 5–6</div>
+      <h2 style="margin:.35rem 0 .35rem">The run south &amp; Key West</h2>
+      <p class="sub">An easy drive down to the island that launches the finale</p>
+      <div class="cards c2">
+        <div class="card">
+          <div class="ph"><span class="tag">Day 5</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZP5rMzvURhnLn1JZag8Bu8TR3Mc1FpOYL6LSaYoXeZR91B3Jl6eI5QGkyXjK2Hr8M5aeqoaj5i7ihR-JCl_BU9VPU2_ySIvn47RKMc0ehjGB_L1zaPSH77kXxTUBq6fm4CyRVs5x0bt7hPg=s4800-w800-h600" alt="Bahia Honda State Park beach" onerror="this.style.display='none'"></div>
+          <div class="card-body"><h3>The scenic run south</h3><p>Cruise the Seven Mile Bridge, stop for Bahia Honda's beach, and watch for tiny Key deer at the National Key Deer Refuge on Big Pine — then roll into Key West.</p></div>
+        </div>
+        <div class="card">
+          <div class="ph"><span class="tag">Day 6</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZPTJHYY3-orJTSIC05bL3pNVuP5hYXNg91L5qVtkWAIfunzFZOq0z1p5SAdgxprwaX90TvfEipXTjLNUYo1mCCRrMobIcvpIlfyffWhJmR68iilMHf3e3hfE2f9IVG9pF8DfU48Srgr6thk3A=s4800-w800-h600" alt="Key West Mallory Square" onerror="this.style.display='none'"></div>
+          <div class="card-body"><h3>Key West, Old Town</h3><p>Hemingway House and its six-toed cats, the Southernmost Point, Duval Street, and the Mallory Square sunset celebration — then rest up for the big day.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. PINNACLE -->
+  <section class="slide hero">
+    <div class="hero-bg"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZNJKosvDBAxY8TvSh7kP5FDYGcxhugBtv5s-zplHM0LjDZ-LFRQPGNtDJ0tJhpjkzSKghzuxr-mfDL-UgtSTdbxZoNgHsWF_H2DZ2HGHvEC9cs9RmzliGBAyehD205EOfVU5UCg4T4OPPZi_w=s4800-w800-h600" alt="Fort Jefferson aerial" onerror="this.style.display='none'"></div>
+    <div class="hero-scrim"></div>
+    <div class="wrap">
+      <div class="eyebrow"><i class="fa-solid fa-star"></i> The Pinnacle · Day 7</div>
+      <h1 style="margin:.4rem 0 .1rem">Dry Tortugas</h1>
+      <div class="sub" style="color:var(--sea);font-size:clamp(1.2rem,2.4vw,1.7rem);margin-bottom:.9rem">National Park</div>
+      <p class="lede" style="max-width:46ch">Seventy miles west of Key West, a massive Civil War fort rises straight out of the turquoise. Empty beaches, some of the clearest reef in the country, and a horizon with nothing else on it.</p>
+      <div class="chips">
+        <div class="chip"><span><i class="fa-solid fa-star" style="color:var(--coral)"></i>&nbsp; Tour Fort Jefferson</span></div>
+        <div class="chip"><span><i class="fa-solid fa-star" style="color:var(--coral)"></i>&nbsp; Snorkel the moat wall</span></div>
+        <div class="chip"><span><i class="fa-solid fa-star" style="color:var(--coral)"></i>&nbsp; Frigatebirds &amp; sea turtles</span></div>
+        <div class="chip"><span><i class="fa-solid fa-star" style="color:var(--coral)"></i>&nbsp; One of America's least-visited parks</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. LOGISTICS -->
+  <section class="slide light">
+    <div class="wrap">
+      <div class="eyebrow">The pinnacle · how to pull it off</div>
+      <h2 style="margin:.35rem 0 .2rem">A day at Fort Jefferson</h2>
+      <div class="duo">
+        <div>
+          <div class="label">The Yankee Freedom ferry day</div>
+          <ul class="tl">
+            <li><b>7:00a</b><span>Check in — Key West Historic Seaport, 100 Grinnell St</span></li>
+            <li><b>8:00a</b><span>Depart — ~2.5 hrs across the open Gulf</span></li>
+            <li><b>10:30a</b><span>Arrive Garden Key — fort tour, snorkel, beach (~4 hrs)</span></li>
+            <li><b>3:00p</b><span>Depart Fort Jefferson</span></li>
+            <li><b>5:30p</b><span>Back in Key West</span></li>
+          </ul>
+        </div>
+        <div class="book">
+          <div class="t">Before you go</div>
+          <ul>
+            <li><span class="bi"><i class="fa-solid fa-dollar-sign"></i></span><p>$250 / adult (2026) — includes park entry, breakfast, lunch, and snorkel gear.</p></li>
+            <li><span class="bi"><i class="fa-solid fa-ticket"></i></span><p>Sells out weeks ahead. Dates release 6 months out on the first weekday of each month — book the moment yours opens.</p></li>
+            <li><span class="bi"><i class="fa-solid fa-circle-check"></i></span><p>Have an NPS / military / Every Kid Outdoors pass? Entry fee refunded at check-in (up to 4 people).</p></li>
+            <li><span class="bi"><i class="fa-solid fa-ship"></i></span><p>Seaplane is the faster, pricier alternative. Garage parking near the dock runs ~$32–50/day.</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. PARKS TABLE -->
+  <section class="slide light">
+    <div class="wrap">
+      <div class="eyebrow">At a glance</div>
+      <h2 style="margin:.35rem 0 .2rem">The three parks, side by side</h2>
+      <table class="tbl">
+        <thead><tr><th>Park</th><th>How you visit</th><th>Time</th><th>Cost</th><th>Signature moment</th></tr></thead>
+        <tbody>
+          <tr><td class="p pe">Everglades</td><td>Drive-in (Homestead)</td><td>Half day</td><td>$30 / vehicle</td><td>Gators on the Anhinga Trail</td></tr>
+          <tr><td class="p pb">Biscayne</td><td>Boat / snorkel tour</td><td>Half–full day</td><td>Free entry + tour fee</td><td>Reef &amp; Boca Chita lighthouse</td></tr>
+          <tr><td class="p pd">Dry Tortugas</td><td>Ferry from Key West</td><td>Full day</td><td>~$250 / person</td><td>Fort Jefferson &amp; empty reefs</td></tr>
+        </tbody>
+      </table>
+      <div class="footnote"><div class="fi"><i class="fa-solid fa-sun"></i></div><div><b>Day 8 — fly home.</b> Sleep in after the big day, one last Cuban coffee, then out of Key West (EYW) or the drive back to Miami (~3.5 hrs).</div></div>
+    </div>
+  </section>
+
+  <!-- 11. SWIM LESSONS ROI -->
+  <section class="slide tint">
+    <div class="wrap">
+      <div class="eyebrow">The payoff · return on the swim lessons</div>
+      <h2 style="margin:.35rem 0 .35rem">Where the swim lessons finally cash in</h2>
+      <p class="sub">The kids are already in lessons — the hard part's done and paid for. This trip is where that skill earns its keep.</p>
+      <div class="duo">
+        <div>
+          <div class="label">The math</div>
+          <div class="statcol">
+            <div class="stat"><div class="big" style="color:var(--teal);font-size:clamp(1.5rem,3vw,2rem)">Banked</div><div class="lbl"><b>The lessons are already bought</b> and the skills are learned — this trip needs zero new investment, just water.</div></div>
+            <div class="stat"><div class="big" style="color:var(--coral)">5+</div><div class="lbl"><b>Distinct water adventures</b> here that put those skills straight to work — the real return on every lesson logged.</div></div>
+          </div>
+        </div>
+        <div class="book">
+          <div class="t">Where the skill cashes in</div>
+          <ul>
+            <li><span class="bi"><i class="fa-solid fa-circle-check"></i></span><p>Snorkeling the reef at Pennekamp — the Christ of the Abyss statue.</p></li>
+            <li><span class="bi"><i class="fa-solid fa-circle-check"></i></span><p>Biscayne's reef &amp; shipwreck snorkel tour.</p></li>
+            <li><span class="bi"><i class="fa-solid fa-circle-check"></i></span><p>The Hawks Cay saltwater lagoon and pools — days 3–4.</p></li>
+            <li><span class="bi"><i class="fa-solid fa-circle-check"></i></span><p>Swimming Bahia Honda's turquoise shallows.</p></li>
+            <li><span class="bi"><i class="fa-solid fa-circle-check"></i></span><p>Snorkeling the Fort Jefferson moat wall at Dry Tortugas.</p></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footnote"><div class="fi"><i class="fa-solid fa-arrow-trend-up"></i></div><div><b>Bottom line:</b> a skill the kids never use is value left on the table. Seven days of Keys water is the cash-out on every swim lesson already paid for.</div></div>
+    </div>
+  </section>
+
+  <!-- 12. CLOSING -->
+  <section class="slide hero">
+    <div class="hero-bg"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZP6I12Und_0a5jnRxT-QBYX8URS-GKfw3Ve-Zj33jwel3jsPSYU0aZemUXq-pFgJG585O1ytgYxopuFqAYTRyUQ7SneofEzTdobuXrrhjvufQN-qxBheguwZxFbLY5e3pKuoATtj-zU08ZbNrM=s4800-w800-h600" alt="Key West sunset at Mallory Square" onerror="this.style.display='none'"></div>
+    <div class="hero-scrim"></div>
+    <div class="wrap">
+      <div class="eyebrow">See you at Fort Jefferson</div>
+      <h1 style="margin:.5rem 0 .8rem">Three parks.<br>One unforgettable week.</h1>
+      <p class="sub" style="color:#D8EEEB">Everglades &nbsp;·&nbsp; Biscayne &nbsp;·&nbsp; Dry Tortugas &nbsp;—&nbsp; December 2026</p>
+    </div>
+  </section>
+
+</div>
+
+<div class="nav">
+  <button id="prev" aria-label="Previous slide"><i class="fa-solid fa-chevron-left"></i></button>
+  <div class="dots" id="dots"></div>
+  <span id="counter">1 / 12</span>
+  <button id="next" aria-label="Next slide"><i class="fa-solid fa-chevron-right"></i></button>
+</div>
+<div class="hint">← → to navigate</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const dotsWrap=document.getElementById('dots');
+  const bar=document.getElementById('bar');
+  const counter=document.getElementById('counter');
+  let idx=0;
+  slides.forEach((_,k)=>{const d=document.createElement('i');d.addEventListener('click',()=>go(k));dotsWrap.appendChild(d);});
+  const dots=[...dotsWrap.children];
+  function go(n){
+    idx=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===idx));
+    dots.forEach((d,k)=>d.classList.toggle('on',k===idx));
+    counter.textContent=(idx+1)+' / '+slides.length;
+    bar.style.width=((idx+1)/slides.length*100)+'%';
+  }
+  document.getElementById('prev').addEventListener('click',()=>go(idx-1));
+  document.getElementById('next').addEventListener('click',()=>go(idx+1));
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(idx+1);}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(idx-1);}
+    else if(e.key==='Home'){e.preventDefault();go(0);}
+    else if(e.key==='End'){e.preventDefault();go(slides.length-1);}
+  });
+  let sx=0;
+  document.addEventListener('touchstart',e=>sx=e.changedTouches[0].clientX,{passive:true});
+  document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;
+    if(Math.abs(dx)>55){go(dx<0?idx+1:idx-1);}},{passive:true});
+  go(0);
+</script>
+</body>
+</html>
