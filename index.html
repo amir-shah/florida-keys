@@ -166,6 +166,21 @@
   .stat .lbl{font-size:.9rem;color:var(--slate);line-height:1.35}
   .stat .lbl b{color:var(--ink)}
 
+  /* ---------- budget table extras ---------- */
+  .tbl tr.cat td{background:var(--seal);color:var(--ink);font-weight:700;
+    font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;padding:.6rem 1rem;border-top:1px solid #D6ECE7}
+  .tbl tr.cat td i{color:var(--corald);margin-right:.5rem}
+  .tbl tr.opt td{background:#FFF8F4}
+  .totalband{margin-top:1.3rem;background:var(--deep);border-radius:1rem;color:#fff;
+    padding:1.2rem 1.4rem;display:flex;flex-wrap:wrap;align-items:center;gap:1.1rem 1.6rem;
+    box-shadow:0 14px 34px rgba(10,46,56,.28)}
+  .totalband .tlbl{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--sea)}
+  .totalband .tbig{font-family:var(--serif);font-weight:900;line-height:1;
+    font-size:clamp(1.9rem,4vw,2.7rem);color:#fff}
+  .totalband .tsub{font-size:.82rem;color:#BFE3DE;line-height:1.35}
+  .totalband .tsub b{color:#fff}
+  .totalband .tdiv{flex:1 1 100%;height:0}
+
   /* ---------- light slide bg ---------- */
   .slide.light{background:var(--paper)}
   .slide.tint{background:var(--seal)}
@@ -440,7 +455,62 @@
     </div>
   </section>
 
-  <!-- 12. CLOSING -->
+  <!-- 12. TRIP BUDGET -->
+  <section class="slide light">
+    <div class="wrap">
+      <div class="eyebrow">What it costs · the bottom line</div>
+      <h2 style="margin:.35rem 0 .35rem">Itemized — what the week runs</h2>
+      <p class="sub">Estimated for a family of 4 · 8 days / 7 nights · December 2026 · USD</p>
+      <table class="tbl">
+        <thead><tr><th>Item</th><th>What it covers</th><th style="text-align:right">Estimated cost</th></tr></thead>
+        <tbody>
+          <tr class="cat"><td colspan="3"><i class="fa-solid fa-plane"></i>Getting there</td></tr>
+          <tr><td>Round-trip flights · 4 seats to Miami</td><td>4 domestic tickets — varies by home city ($320–480 ea)</td><td class="p pe" style="text-align:right">$1,280–1,920</td></tr>
+          <tr><td>Rental SUV / minivan · 8 days</td><td>From MIA, incl. FL airport taxes &amp; fees (~$65–110/day)</td><td class="p pe" style="text-align:right">$700–1,320</td></tr>
+          <tr><td>Fuel</td><td>~450–550 road miles · US-1 to Key West + local</td><td class="p pe" style="text-align:right">$50–84</td></tr>
+          <tr><td>Parking</td><td>Key West garage (ferry day) + Hawks Cay self-park</td><td class="p pe" style="text-align:right">$90–280</td></tr>
+
+          <tr class="cat"><td colspan="3"><i class="fa-solid fa-bed"></i>Lodging · 7 nights</td></tr>
+          <tr><td>Key Largo / Upper Keys · 2 nights</td><td>Playa Largo or Baker's Cay — family room ($400–650/nt)</td><td class="p pb" style="text-align:right">$800–1,300</td></tr>
+          <tr><td>Hawks Cay, Duck Key · 2 nights</td><td>Resort room or 2BR villa ($450–750/nt)</td><td class="p pb" style="text-align:right">$900–1,500</td></tr>
+          <tr><td>Key West, Old Town · 3 nights</td><td>Mid-upscale family room near Duval ($400–650/nt)</td><td class="p pb" style="text-align:right">$1,200–1,950</td></tr>
+          <tr><td>Lodging tax + resort fees</td><td>12.5% Monroe County tax + ~$50–62/nt resort fees</td><td class="p pb" style="text-align:right">$500–750</td></tr>
+
+          <tr class="cat"><td colspan="3"><i class="fa-solid fa-ship"></i>Parks &amp; ferries</td></tr>
+          <tr><td>Dry Tortugas · Yankee Freedom III ferry</td><td>2 adults $250 + 2 kids $195 — entry, meals &amp; gear bundled</td><td class="p pd" style="text-align:right">$890</td></tr>
+          <tr><td>America the Beautiful annual pass</td><td>Covers Everglades vehicle fee (swaps the $30 line)</td><td class="p pd" style="text-align:right">$80</td></tr>
+          <tr><td>Biscayne NP Institute snorkel tour</td><td>$115/person reef &amp; shipwreck trip (ages 8+)</td><td class="p pd" style="text-align:right">$436–460</td></tr>
+
+          <tr class="cat"><td colspan="3"><i class="fa-solid fa-utensils"></i>Food &amp; extras</td></tr>
+          <tr><td>Daily family meals · ~7.3 days</td><td>Casual to sit-down seafood (~$140–320/day for 4)</td><td class="p pb" style="text-align:right">$1,040–2,360</td></tr>
+          <tr><td>Treats · Cuban coffee, ice cream, key lime pie</td><td>Sunset &amp; snack stops across the trip</td><td class="p pb" style="text-align:right">$90–200</td></tr>
+          <tr><td>Souvenirs / misc buffer</td><td>T-shirts, kids' trinkets, NPS gift-shop items</td><td class="p pb" style="text-align:right">$100–300</td></tr>
+
+          <tr class="cat"><td colspan="3"><i class="fa-solid fa-circle-plus"></i>Optional add-ons (not in the total)</td></tr>
+          <tr class="opt"><td>Travel insurance</td><td>Comprehensive family plan (~4–10% of trip cost)</td><td class="p pd" style="text-align:right">$280–720</td></tr>
+          <tr class="opt"><td>John Pennekamp / Christ of the Abyss snorkel</td><td>Key Largo reef tour ($46–75/person)</td><td class="p pd" style="text-align:right">$184–300</td></tr>
+          <tr class="opt"><td>Dolphin Research Center admission</td><td>Grassy Key — 2 adults $35 + 2 kids $25</td><td class="p pd" style="text-align:right">$120</td></tr>
+          <tr class="opt"><td>The Turtle Hospital guided tour</td><td>Marathon — 90-min tour, 2 adults + 2 kids</td><td class="p pd" style="text-align:right">$90–114</td></tr>
+          <tr class="opt"><td>Robbie's of Islamorada · tarpon feeding</td><td>Dock admission + fish buckets — kid favorite</td><td class="p pd" style="text-align:right">$16–30</td></tr>
+        </tbody>
+      </table>
+
+      <div class="totalband">
+        <div>
+          <div class="tlbl">Grand total · required</div>
+          <div class="tbig">$8,200–13,400</div>
+        </div>
+        <div class="tsub" style="flex:1 1 14rem">
+          <b>≈ $2,040–3,350 per person</b> &nbsp;·&nbsp; <b>≈ $1,020–1,675 per day</b><br>
+          With all optional add-ons: <b>$8,850–14,700</b>
+        </div>
+      </div>
+
+      <div class="footnote"><div class="fi"><i class="fa-solid fa-receipt"></i></div><div><b>All December 2026 estimates, not quotes.</b> Family of 4 (2 adults + 2 kids) in one room/suite per stop. December is <b>peak Keys season</b> — the Dec 23–Jan 1 week runs well above these ranges. <b>Flights vary by home city.</b> The $80 America the Beautiful pass is swapped in for per-park entry fees. Book 6–9 months out to land near the low end.</div></div>
+    </div>
+  </section>
+
+  <!-- 13. CLOSING -->
   <section class="slide hero">
     <div class="hero-bg"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZP6I12Und_0a5jnRxT-QBYX8URS-GKfw3Ve-Zj33jwel3jsPSYU0aZemUXq-pFgJG585O1ytgYxopuFqAYTRyUQ7SneofEzTdobuXrrhjvufQN-qxBheguwZxFbLY5e3pKuoATtj-zU08ZbNrM=s4800-w800-h600" alt="Key West sunset at Mallory Square" onerror="this.style.display='none'"></div>
     <div class="hero-scrim"></div>
