@@ -6,210 +6,379 @@
 <title>The Florida Keys — A National Parks Road Trip</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
   :root{
-    --deep:#0A4A5C; --deeper:#063340; --teal:#17859B; --sea:#5FC2C0; --seal:#E4F4F1;
-    --coral:#FF7A59; --corald:#E85D3C; --ink:#10323C; --slate:#5B7079;
-    --paper:#FBF7EF; --mm:#1E6B3A; --glade:#2C7A4B;
-    --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+    /* ===== Tropical Pop sticker-book palette ===== */
+    --turq:#19C3D6;        /* turquoise sea */
+    --turqd:#0E9BAD;       /* deep turquoise */
+    --sun:#FFCA28;         /* sunny yellow */
+    --sund:#F2A900;        /* deep amber */
+    --flamingo:#FF6F91;    /* flamingo pink */
+    --coral:#FF7A4D;       /* coral orange */
+    --corald:#E85A2C;      /* deep coral (finale) */
+    --palm:#2BB673;        /* palm green */
+    --palmd:#1B8A53;       /* deep palm */
+    --sky:#BFEFF6;         /* pale sky */
+    --paper:#FFF7E6;       /* warm paper */
+    --paper2:#FFEFD0;      /* deeper paper band */
+    --ink:#143A4A;         /* deep teal-ink (text) */
+    --inkline:#0E2C39;     /* near-black outline */
+    --white:#FFFFFF;
+    --bodytext:#3C5C68;
+    --display:'Baloo 2',system-ui,sans-serif;
+    --body:'Nunito',system-ui,sans-serif;
+    --ol:3px;              /* outline weight */
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{height:100%}
-  body{font-family:var(--sans);background:var(--deeper);color:var(--ink);overflow:hidden}
+  body{font-family:var(--body);background:var(--ink);color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
 
-  /* ---------- deck shell ---------- */
+  /* ===================== deck shell ===================== */
   #deck{position:fixed;inset:0}
   .slide{position:absolute;inset:0;opacity:0;visibility:hidden;
-    display:grid;place-items:safe center;overflow:auto;
-    transition:opacity .6s ease, transform .6s ease;transform:translateY(14px)}
+    overflow:auto;transition:opacity .55s ease, transform .55s ease;transform:translateY(14px)}
   .slide.active{opacity:1;visibility:visible;transform:none;z-index:2}
-  .wrap{width:min(1180px,92vw);margin:auto;padding:clamp(1.2rem,4vh,3rem) 0 clamp(3.8rem,8vh,5rem)}
+  /* every slide is a flex column that vertically centers the content card */
+  .slide{display:flex;flex-direction:column;justify-content:center}
+  .wrap{position:relative;z-index:5;width:min(1180px,92vw);margin:auto;
+    padding:clamp(2.4rem,6vh,4rem) 0 clamp(4.2rem,9vh,5.5rem)}
 
-  /* ---------- type ---------- */
-  .eyebrow{font-size:clamp(.7rem,1.1vw,.82rem);font-weight:700;letter-spacing:.22em;
-    text-transform:uppercase;color:var(--corald);display:flex;align-items:center;gap:.5em}
-  .slide.hero .eyebrow{color:var(--sea)}
-  h1{font-family:var(--serif);font-weight:900;line-height:.98;letter-spacing:-.01em;
-    font-size:clamp(2.7rem,7vw,5.4rem)}
-  h2{font-family:var(--serif);font-weight:700;line-height:1.02;letter-spacing:-.01em;
-    font-size:clamp(1.9rem,4.2vw,3.1rem);color:var(--ink)}
-  .slide.hero h2{color:#fff}
-  .lede{font-size:clamp(1rem,1.5vw,1.18rem);line-height:1.5;color:var(--slate);max-width:60ch}
-  .slide.hero .lede{color:#D8EEEB}
-  .sub{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--teal);
-    font-size:clamp(1.05rem,1.8vw,1.35rem)}
+  /* ===================== confetti dots ===================== */
+  .dots-bg{position:absolute;inset:0;z-index:0;pointer-events:none;
+    background-image:radial-gradient(rgba(255,202,40,.55) 2.5px, transparent 2.6px);
+    background-size:34px 34px;opacity:.5}
+  .hero .dots-bg{background-image:radial-gradient(rgba(255,255,255,.55) 2.5px, transparent 2.6px);opacity:.35}
 
-  /* ---------- hero slides ---------- */
-  .slide.hero{color:#fff}
-  .hero-bg{position:absolute;inset:0;z-index:0;background:
-     linear-gradient(120deg,var(--deeper) 0%, var(--deep) 60%, var(--teal) 120%)}
-  .hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.55}
+  /* ===================== light / paper slides ===================== */
+  .slide.light{background:var(--paper)}
+  .slide.tint{background:var(--paper2)}
+  .slide.tint .dots-bg{background-image:radial-gradient(rgba(255,122,77,.4) 2.5px, transparent 2.6px);opacity:.45}
+
+  /* ===================== HERO slides ===================== */
+  .slide.hero{color:var(--white)}
+  .hero-bg{position:absolute;inset:0;z-index:0;
+    background:radial-gradient(120% 90% at 80% -10%, #5FD8E6 0%, var(--turq) 45%, var(--turqd) 100%)}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.5;display:block}
+  /* warm scrim so white text always reads */
   .hero-scrim{position:absolute;inset:0;z-index:1;background:
-     linear-gradient(90deg, rgba(6,51,64,.92) 0%, rgba(6,51,64,.66) 42%, rgba(6,51,64,.18) 100%),
-     linear-gradient(0deg, rgba(6,51,64,.7) 0%, rgba(6,51,64,0) 38%)}
-  .slide.hero .wrap{position:relative;z-index:2}
-  .sun{position:absolute;border-radius:50%;z-index:1}
+     linear-gradient(90deg, rgba(14,44,57,.74) 0%, rgba(14,44,57,.42) 46%, rgba(14,44,57,.06) 100%),
+     linear-gradient(0deg, rgba(14,44,57,.55) 0%, rgba(14,44,57,0) 44%)}
+  /* sunset-gradient payoff heroes (slides 8 & 13) */
+  .slide.hero.sunset .hero-bg{
+    background:linear-gradient(180deg, #1FA7B8 0%, #4FC3D6 22%, #BFE9F0 40%, var(--sun) 60%, var(--coral) 82%, var(--corald) 100%)}
+  /* let the sunset gradient bleed through the photo so it reads as a payoff sunset */
+  .slide.hero.sunset .hero-bg img{opacity:.34;mix-blend-mode:luminosity}
+  .slide.hero.sunset .hero-scrim{background:
+     linear-gradient(90deg, rgba(14,44,57,.66) 0%, rgba(14,44,57,.34) 48%, rgba(14,44,57,.04) 100%),
+     linear-gradient(0deg, rgba(232,90,44,.4) 0%, rgba(14,44,57,0) 50%)}
 
-  /* ---------- chips ---------- */
-  .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.7rem}
-  .chip{background:rgba(255,255,255,.08);border:1px solid rgba(95,194,192,.5);
-    border-radius:.7rem;padding:.55rem .9rem;display:flex;align-items:baseline;gap:.45rem;backdrop-filter:blur(4px)}
-  .chip b{font-size:1.15rem;color:#fff;font-weight:700}
-  .chip span{font-size:.8rem;color:var(--sea)}
-  .chip.star{background:var(--coral);border-color:var(--coral)}
-  .chip.star b,.chip.star span{color:#fff}
+  /* ===================== eyebrow pills ===================== */
+  .eyebrow{display:inline-flex;align-items:center;gap:.55rem;
+    background:var(--flamingo);color:var(--white);
+    font-family:var(--display);font-weight:700;
+    font-size:clamp(.78rem,1.15vw,.95rem);letter-spacing:.02em;
+    padding:.5rem 1.1rem .55rem;border-radius:999px;
+    border:var(--ol) solid var(--inkline);box-shadow:0 5px 0 0 var(--inkline)}
+  .slide.hero .eyebrow{background:var(--sun);color:var(--inkline)}
 
-  /* ---------- mile marker badge ---------- */
-  .mm{background:var(--mm);color:#fff;border:2px solid #fff;border-radius:.4rem;
-    width:3rem;text-align:center;padding:.18rem 0 .28rem;line-height:1;box-shadow:0 4px 10px rgba(0,0,0,.18)}
-  .mm small{display:block;font-size:.42rem;letter-spacing:.18em;color:#CFEAD7}
-  .mm b{font-size:1.05rem;font-weight:700}
+  /* ===================== type ===================== */
+  h1{font-family:var(--display);font-weight:800;
+    font-size:clamp(3.2rem,8vw,6.4rem);line-height:.92;letter-spacing:-.01em;
+    margin:1.2rem 0 0;color:var(--white);
+    text-shadow:4px 4px 0 var(--inkline), -2px -2px 0 rgba(14,44,57,.35);
+    -webkit-text-stroke:2px var(--inkline);paint-order:stroke fill}
+  h1 .pop{color:var(--sun);-webkit-text-stroke:2px var(--inkline)}
+  h2{font-family:var(--display);font-weight:800;
+    font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1.02;letter-spacing:-.01em;
+    color:var(--ink);margin:1rem 0 .55rem}
+  .slide.hero h2{color:var(--white)}
+  h2 .u{background:linear-gradient(transparent 60%, var(--sun) 60% 92%, transparent 92%);padding:0 .1em}
+  .lede{font-size:clamp(1.02rem,1.6vw,1.3rem);font-weight:700;line-height:1.45;
+    color:var(--bodytext);max-width:60ch}
+  .slide.hero .lede{color:var(--white);max-width:42ch;text-shadow:0 1px 0 rgba(14,44,57,.3)}
+  .sub{font-family:var(--display);font-weight:600;font-style:normal;color:var(--turqd);
+    font-size:clamp(1.05rem,1.8vw,1.4rem);line-height:1.3}
+  .slide.hero .sub{color:var(--sun)}
 
-  /* ---------- generic cards ---------- */
-  .cards{display:grid;gap:1.1rem;margin-top:1.6rem}
+  /* ===================== stat chips (hero) ===================== */
+  .chips{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem;max-width:60rem}
+  .chip{background:var(--white);border:var(--ol) solid var(--inkline);border-radius:1.1rem;
+    padding:.7rem 1.1rem .75rem;display:flex;align-items:center;gap:.7rem;
+    box-shadow:0 6px 0 0 var(--inkline);transform:rotate(-1.5deg)}
+  .chip:nth-child(2){transform:rotate(1.5deg)}
+  .chip:nth-child(3){transform:rotate(-1deg)}
+  .chip:nth-child(4){transform:rotate(2deg)}
+  .chip:nth-child(5){transform:rotate(-1.5deg)}
+  .chip .ci{width:2.5rem;height:2.5rem;flex:0 0 auto;border-radius:.8rem;display:grid;place-items:center;
+    color:var(--white);font-size:1.05rem;border:2.5px solid var(--inkline);background:var(--turq)}
+  .chip:nth-child(1) .ci{background:var(--palm)}
+  .chip:nth-child(2) .ci{background:var(--turq)}
+  .chip:nth-child(3) .ci{background:var(--coral)}
+  .chip:nth-child(4) .ci{background:var(--flamingo)}
+  .chip b{font-family:var(--display);font-weight:800;font-size:1.4rem;color:var(--ink);line-height:1}
+  .chip span{display:block;font-size:.8rem;font-weight:700;color:#4A6B78;line-height:1.05;margin-top:1px}
+  .chip.star{background:var(--sun)}
+  .chip.star .ci{background:var(--flamingo)}
+  .chip.star b{color:var(--inkline)} .chip.star span{color:#7A4A12}
+  /* pinnacle "do" chips — single-line text style */
+  .chip.todo{transform:rotate(-1deg)}
+  .chip.todo:nth-child(2){transform:rotate(1deg)}
+  .chip.todo:nth-child(3){transform:rotate(-1.4deg)}
+  .chip.todo:nth-child(4){transform:rotate(.8deg)}
+  .chip.todo .ci{background:var(--sun);color:var(--inkline)}
+  .chip.todo .ctxt{font-family:var(--display);font-weight:700;font-size:.95rem;color:var(--ink)}
+
+  /* ===================== wavy dividers ===================== */
+  .wave-divider{position:absolute;left:0;right:0;bottom:-1px;z-index:4;width:100%;display:block;pointer-events:none}
+  .wave-top{position:absolute;left:0;right:0;top:-1px;z-index:1;width:100%;display:block;pointer-events:none}
+
+  /* ===================== decorative critters ===================== */
+  .float{position:absolute;z-index:3;animation:bob 5s ease-in-out infinite;pointer-events:none}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  .float.fish{width:104px;animation-delay:.6s}
+  .float.shell{width:66px;animation-delay:1.2s}
+  .float.bird{width:84px;animation-delay:.3s}
+  .float.turtle{width:96px;animation-delay:.9s}
+
+  /* spinning smiley sun */
+  .sun-deco{position:absolute;z-index:1;animation:spin 60s linear infinite;pointer-events:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .sun-deco .core{fill:var(--sun);stroke:var(--inkline);stroke-width:6}
+  .sun-deco .ray{fill:var(--sun);stroke:var(--inkline);stroke-width:6;stroke-linejoin:round}
+
+  /* swaying palm */
+  .palm-deco{position:absolute;z-index:2;transform-origin:bottom center;animation:sway 7s ease-in-out infinite;pointer-events:none}
+  @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+
+  /* ===================== sticker cards (3-card / 2-card) ===================== */
+  .cards{display:grid;gap:1.5rem;margin-top:2rem}
   .c3{grid-template-columns:repeat(3,1fr)}
   .c2{grid-template-columns:repeat(2,1fr)}
-  .card{background:#fff;border-radius:1rem;overflow:hidden;
-    box-shadow:0 10px 30px rgba(10,46,56,.12);display:flex;flex-direction:column}
-  .card.hl{outline:3px solid var(--coral);outline-offset:-3px}
-  .ph{position:relative;height:clamp(8rem,18vh,11rem);
-    background:linear-gradient(135deg,var(--teal),var(--sea))}
-  .ph img{width:100%;height:100%;object-fit:cover;display:block}
-  .ph .tag{position:absolute;top:.7rem;left:.7rem;background:rgba(6,51,64,.82);color:#fff;
-    font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-    padding:.3rem .55rem;border-radius:.4rem;backdrop-filter:blur(3px)}
-  .ph .tag.star{background:var(--coral)}
-  .card-body{padding:1rem 1.1rem 1.15rem}
-  .card-body h3{font-family:var(--serif);font-size:1.35rem;font-weight:700;color:var(--ink)}
-  .meta{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-    color:var(--teal);margin:.2rem 0 .5rem}
-  .card.hl .meta{color:var(--corald)}
-  .card-body p{font-size:.92rem;line-height:1.45;color:var(--slate)}
+  .card{position:relative;background:var(--white);border:var(--ol) solid var(--inkline);
+    border-radius:1.6rem;box-shadow:0 9px 0 0 var(--inkline);display:flex;flex-direction:column}
+  .card:nth-child(1){transform:rotate(-1.2deg)}
+  .card:nth-child(2){transform:rotate(.6deg)}
+  .card:nth-child(3){transform:rotate(-.6deg)}
+  .card .ph{position:relative;height:clamp(8.5rem,18vh,11rem);
+    background:linear-gradient(140deg,var(--turq),var(--palm));overflow:hidden;
+    border-radius:1.4rem 1.4rem 0 0;border-bottom:var(--ol) solid var(--inkline)}
+  .card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  /* day badge sticker */
+  .badge{position:absolute;top:.85rem;left:.85rem;z-index:3;background:var(--white);
+    border:2.5px solid var(--inkline);border-radius:999px;padding:.34rem .8rem .4rem;
+    font-family:var(--display);font-weight:700;font-size:.76rem;color:var(--ink);
+    box-shadow:0 4px 0 0 var(--inkline);display:flex;align-items:center;gap:.35rem}
+  .badge.boat{background:var(--turq);color:var(--white)}
+  .badge.drive{background:var(--palm);color:var(--white)}
+  .badge.star{background:var(--sun);color:var(--inkline)}
+  .badge.day{background:var(--flamingo);color:var(--white)}
+  /* overhanging icon circle */
+  .card .icoround{position:absolute;z-index:7;width:3.4rem;height:3.4rem;border-radius:50%;
+    border:3px solid var(--inkline);display:grid;place-items:center;color:var(--white);
+    font-size:1.3rem;box-shadow:0 5px 0 0 var(--inkline);transform:rotate(-6deg);
+    right:1.2rem;top:calc(clamp(8.5rem,18vh,11rem) - 1.7rem);background:var(--turq)}
+  .card:nth-child(1) .icoround{background:var(--palm)}
+  .card:nth-child(2) .icoround{background:var(--turq)}
+  .card:nth-child(3) .icoround{background:var(--coral)}
+  .card-body{padding:1.2rem 1.3rem 1.5rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+  .card-body h3{font-family:var(--display);font-weight:800;font-size:1.55rem;color:var(--ink);line-height:1}
+  .card-body .meta{font-family:var(--display);font-weight:700;font-size:.8rem;
+    color:var(--corald);letter-spacing:.01em;display:flex;align-items:center;gap:.35rem}
+  .card-body p{font-size:.95rem;font-weight:600;line-height:1.45;color:var(--bodytext)}
+  /* crown-jewel highlight card */
+  .card.hl{border-color:var(--corald);box-shadow:0 9px 0 0 var(--corald);
+    transform:rotate(-.4deg) scale(1.02);z-index:6}
+  .card.hl .ph{background:linear-gradient(140deg,var(--coral),var(--flamingo))}
+  .card.hl .icoround{background:var(--coral)}
+  /* crown + ribbon-star */
+  .crown{position:absolute;top:-26px;left:50%;transform:translateX(-50%) rotate(-6deg);
+    z-index:8;width:80px;height:auto;filter:drop-shadow(0 4px 0 rgba(14,44,57,.25))}
+  .ribbon{position:absolute;top:.85rem;right:.85rem;z-index:3;background:var(--flamingo);color:var(--white);
+    border:2.5px solid var(--inkline);border-radius:999px;width:2.3rem;height:2.3rem;display:grid;
+    place-items:center;font-size:.95rem;box-shadow:0 4px 0 0 var(--inkline)}
 
-  /* ---------- split (photo + content) ---------- */
-  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center;margin-top:1.4rem}
-  .split .photo{border-radius:1.1rem;overflow:hidden;height:clamp(13rem,46vh,24rem);
-    background:linear-gradient(135deg,var(--teal),var(--sea));box-shadow:0 18px 40px rgba(10,46,56,.22)}
+  /* ===================== split (photo + content) ===================== */
+  .split{display:grid;grid-template-columns:1.02fr .98fr;gap:2.2rem;align-items:center;margin-top:1.8rem}
+  .split .photo{border-radius:1.4rem;overflow:hidden;height:clamp(13rem,46vh,24rem);
+    background:linear-gradient(135deg,var(--turq),var(--sea));border:var(--ol) solid var(--inkline);
+    box-shadow:0 9px 0 0 var(--inkline);transform:rotate(-1deg)}
   .split .photo img{width:100%;height:100%;object-fit:cover;display:block}
-  .infolist{list-style:none;display:flex;flex-direction:column;gap:.95rem;margin-top:1.3rem}
-  .infolist li{display:flex;gap:.9rem;align-items:flex-start}
-  .infolist .ic{flex:0 0 auto;width:2.5rem;height:2.5rem;border-radius:50%;display:grid;place-items:center;
-    color:#fff;font-size:1rem;background:var(--teal)}
-  .infolist .ic.g{background:var(--glade)} .infolist .ic.c{background:var(--coral)}
-  .infolist h4{font-size:1rem;color:var(--ink);font-weight:700;margin-bottom:.12rem}
-  .infolist h4 span{color:var(--corald);font-weight:700;margin-right:.4rem}
-  .infolist p{font-size:.88rem;color:var(--slate);line-height:1.42}
+  .infolist{list-style:none;display:flex;flex-direction:column;gap:1.1rem;margin-top:1.5rem}
+  .infolist li{display:flex;gap:1rem;align-items:flex-start}
+  .infolist .ic{flex:0 0 auto;width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;
+    color:var(--white);font-size:1.1rem;background:var(--turq);
+    border:3px solid var(--inkline);box-shadow:0 4px 0 0 var(--inkline)}
+  .infolist .ic.g{background:var(--palm)} .infolist .ic.c{background:var(--coral)}
+  .infolist h4{font-family:var(--display);font-size:1.08rem;color:var(--ink);font-weight:700;margin-bottom:.15rem}
+  .infolist h4 span{display:inline-block;background:var(--sun);color:var(--inkline);
+    font-size:.72rem;font-weight:700;padding:.12rem .5rem .16rem;border-radius:999px;
+    border:2px solid var(--inkline);margin-right:.5rem;vertical-align:.06em}
+  .infolist p{font-size:.92rem;font-weight:600;color:var(--bodytext);line-height:1.45}
 
-  /* ---------- route rail ---------- */
-  .rail{display:grid;grid-template-columns:repeat(6,1fr);margin-top:2.4rem;position:relative}
-  .rail::before{content:"";position:absolute;left:8%;right:25%;top:2.4rem;height:3px;
-    background:var(--sea);z-index:0}
-  .rail::after{content:"";position:absolute;right:8%;width:9%;top:2.4rem;height:3px;z-index:0;
-    background:repeating-linear-gradient(90deg,var(--coral) 0 8px,transparent 8px 16px)}
+  /* ===================== route rail (sticker pins) ===================== */
+  .rail{display:grid;grid-template-columns:repeat(6,1fr);margin-top:2.6rem;position:relative}
+  /* wavy dotted connector */
+  .rail::before{content:"";position:absolute;left:7%;right:24%;top:2.6rem;height:5px;z-index:0;
+    background-image:radial-gradient(var(--turqd) 2.4px, transparent 2.6px);
+    background-size:18px 5px;background-repeat:repeat-x;background-position:0 center}
+  .rail::after{content:"";position:absolute;right:7%;width:10%;top:2.6rem;height:5px;z-index:0;
+    background-image:radial-gradient(var(--corald) 2.4px, transparent 2.6px);
+    background-size:18px 5px;background-repeat:repeat-x;background-position:0 center}
   .node{position:relative;z-index:1;text-align:center;padding:0 .3rem}
-  .dot{width:4.4rem;height:4.4rem;border-radius:50%;margin:0 auto;display:grid;place-items:center;
-    color:#fff;font-size:1.4rem;box-shadow:0 8px 18px rgba(10,46,56,.18);position:relative}
-  .node.sm .dot{width:3.5rem;height:3.5rem;font-size:1.1rem;margin-top:.45rem}
-  .node .star{position:absolute;top:-2px;right:6px;background:var(--coral);color:#fff;
-    width:1.3rem;height:1.3rem;border-radius:50%;font-size:.62rem;display:grid;place-items:center;border:2px solid var(--paper)}
-  .node .nm{font-weight:700;font-size:.86rem;color:var(--ink);margin-top:.7rem;line-height:1.15}
-  .node.sm .nm{color:var(--slate)}
-  .node .nt{font-size:.72rem;margin-top:.2rem;color:var(--slate)}
+  .dot{width:4.6rem;height:4.6rem;border-radius:50%;margin:0 auto;display:grid;place-items:center;
+    color:var(--white);font-size:1.4rem;border:var(--ol) solid var(--inkline);
+    box-shadow:0 6px 0 0 var(--inkline);position:relative;transform:rotate(-4deg)}
+  .node:nth-child(even) .dot{transform:rotate(4deg)}
+  .node.sm .dot{width:3.7rem;height:3.7rem;font-size:1.1rem;margin-top:.45rem}
+  .node .star{position:absolute;top:-8px;right:-6px;background:var(--sun);color:var(--inkline);
+    width:1.6rem;height:1.6rem;border-radius:50%;font-size:.66rem;display:grid;place-items:center;
+    border:2.5px solid var(--inkline);box-shadow:0 3px 0 0 var(--inkline);transform:rotate(8deg)}
+  .node .crownmini{position:absolute;top:-30px;left:50%;transform:translateX(-50%) rotate(-6deg);
+    width:46px;z-index:5;filter:drop-shadow(0 3px 0 rgba(14,44,57,.22))}
+  .node .nm{font-family:var(--display);font-weight:700;font-size:.9rem;color:var(--ink);margin-top:.9rem;line-height:1.15}
+  .node.sm .nm{color:var(--bodytext)}
+  .node .nt{font-size:.78rem;font-weight:700;margin-top:.2rem;color:var(--bodytext)}
   .node.park .nt,.node.chill .nt{color:var(--corald)}
 
-  /* ---------- outings strip ---------- */
-  .outings{margin-top:1.5rem;background:var(--deep);border-radius:1rem;padding:1.1rem 1.3rem;color:#fff;
-    box-shadow:0 12px 30px rgba(10,46,56,.25)}
-  .outings .t{color:var(--sea);font-weight:700;font-size:.95rem;margin-bottom:.7rem}
-  .outings .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
-  .outings .o{display:flex;align-items:center;gap:.6rem}
-  .outings .o .oi{width:2.1rem;height:2.1rem;border-radius:50%;background:var(--coral);color:#fff;
-    display:grid;place-items:center;font-size:.85rem;flex:0 0 auto}
-  .outings .o b{font-size:.85rem;display:block;font-weight:700}
-  .outings .o small{font-size:.72rem;color:#9FD3CF}
+  /* ===================== outings strip ===================== */
+  .outings{margin-top:1.8rem;background:var(--turqd);border-radius:1.4rem;padding:1.2rem 1.4rem;
+    color:var(--white);border:var(--ol) solid var(--inkline);box-shadow:0 8px 0 0 var(--inkline)}
+  .outings .t{font-family:var(--display);color:var(--sun);font-weight:700;font-size:1rem;margin-bottom:.85rem}
+  .outings .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .outings .o{display:flex;align-items:center;gap:.65rem}
+  .outings .o .oi{width:2.5rem;height:2.5rem;border-radius:50%;background:var(--sun);color:var(--inkline);
+    display:grid;place-items:center;font-size:.95rem;flex:0 0 auto;border:2.5px solid var(--inkline)}
+  .outings .o b{font-family:var(--display);font-size:.92rem;display:block;font-weight:700}
+  .outings .o small{font-size:.76rem;font-weight:700;color:#C8F2F6}
 
-  /* ---------- timeline + booking ---------- */
-  .duo{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1.5rem;align-items:start}
-  .label{font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-size:.78rem;margin-bottom:1rem}
-  .tl{list-style:none;position:relative;padding-left:1.4rem}
-  .tl::before{content:"";position:absolute;left:.42rem;top:.4rem;bottom:.4rem;width:2px;background:var(--sea)}
-  .tl li{position:relative;padding:0 0 1.05rem .6rem}
-  .tl li::before{content:"";position:absolute;left:-1.12rem;top:.18rem;width:.78rem;height:.78rem;
-    border-radius:50%;background:var(--coral);box-shadow:0 0 0 3px var(--paper)}
-  .tl b{color:var(--ink);font-size:.95rem;margin-right:.5rem}
-  .tl span{color:var(--slate);font-size:.88rem}
-  .book{background:var(--deep);border-radius:1rem;padding:1.3rem 1.4rem;color:#fff;box-shadow:0 14px 34px rgba(10,46,56,.28)}
-  .book .t{color:var(--sea);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;margin-bottom:1rem}
-  .book li{list-style:none;display:flex;gap:.8rem;margin-bottom:.95rem;align-items:flex-start}
-  .book .bi{color:var(--coral);font-size:1rem;margin-top:.12rem;flex:0 0 1.3rem}
-  .book p{font-size:.86rem;color:#E5F4F2;line-height:1.4}
+  /* ===================== timeline + booking ===================== */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;margin-top:1.8rem;align-items:start}
+  .label{font-family:var(--display);font-weight:700;letter-spacing:.02em;color:var(--corald);
+    font-size:1rem;margin-bottom:1.1rem;display:inline-flex;align-items:center;gap:.45rem}
+  .tl{list-style:none;position:relative;padding-left:1.6rem}
+  .tl::before{content:"";position:absolute;left:.5rem;top:.5rem;bottom:.5rem;width:4px;border-radius:4px;
+    background:repeating-linear-gradient(var(--turqd) 0 8px, transparent 8px 14px)}
+  .tl li{position:relative;padding:0 0 1.15rem .7rem}
+  .tl li::before{content:"";position:absolute;left:-1.28rem;top:.12rem;width:1rem;height:1rem;
+    border-radius:50%;background:var(--coral);border:3px solid var(--inkline)}
+  .tl b{font-family:var(--display);color:var(--inkline);background:var(--sun);
+    padding:.06rem .45rem .12rem;border-radius:.5rem;border:2px solid var(--inkline);
+    font-size:.9rem;margin-right:.6rem;display:inline-block}
+  .tl span{color:var(--bodytext);font-size:.92rem;font-weight:600}
+  .book{background:var(--turqd);border-radius:1.4rem;padding:1.4rem 1.5rem;color:var(--white);
+    border:var(--ol) solid var(--inkline);box-shadow:0 8px 0 0 var(--inkline)}
+  .book .t{font-family:var(--display);color:var(--sun);font-weight:700;letter-spacing:.01em;
+    font-size:1rem;margin-bottom:1.1rem;display:inline-flex;align-items:center;gap:.45rem}
+  .book ul{list-style:none}
+  .book li{display:flex;gap:.85rem;margin-bottom:1rem;align-items:flex-start}
+  .book li:last-child{margin-bottom:0}
+  .book .bi{flex:0 0 2rem;width:2rem;height:2rem;border-radius:50%;background:var(--sun);color:var(--inkline);
+    display:grid;place-items:center;font-size:.85rem;border:2.5px solid var(--inkline);margin-top:.05rem}
+  .book p{font-size:.9rem;font-weight:600;color:#EAFBFD;line-height:1.42}
 
-  /* ---------- table ---------- */
-  .tbl{width:100%;border-collapse:separate;border-spacing:0 0;margin-top:1.5rem;
-    border-radius:.8rem;overflow:hidden;box-shadow:0 12px 30px rgba(10,46,56,.12)}
-  .tbl th{background:var(--deep);color:#fff;text-align:left;padding:.85rem 1rem;font-size:.92rem;font-weight:700}
-  .tbl td{background:#fff;padding:.8rem 1rem;font-size:.9rem;color:var(--slate);border-top:1px solid #EEF6F4}
-  .tbl td.p{font-family:var(--serif);font-weight:700;font-size:1rem}
-  .pe{color:var(--glade)} .pb{color:var(--teal)} .pd{color:var(--corald)}
-  .footnote{margin-top:1.3rem;background:var(--seal);border-radius:.8rem;padding:.9rem 1.1rem;
-    display:flex;gap:.8rem;align-items:center;font-size:.9rem;color:var(--slate)}
-  .footnote .fi{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--coral);color:#fff;
-    display:grid;place-items:center;flex:0 0 auto}
+  /* ===================== tables (playful but legible) ===================== */
+  .tbl-wrap{margin-top:1.8rem;border:var(--ol) solid var(--inkline);border-radius:1.2rem;
+    overflow:hidden;box-shadow:0 8px 0 0 var(--inkline);background:var(--white)}
+  .tbl{width:100%;border-collapse:collapse}
+  .tbl th{background:var(--turqd);color:var(--white);text-align:left;padding:.9rem 1rem;
+    font-family:var(--display);font-size:.95rem;font-weight:700}
+  .tbl th:last-child{text-align:right}
+  .tbl td{background:var(--white);padding:.85rem 1rem;font-size:.92rem;font-weight:600;
+    color:var(--bodytext);border-top:2px solid var(--paper2)}
+  .tbl tbody tr:nth-child(even) td{background:#FFFCF5}
+  .tbl td.p{font-family:var(--display);font-weight:700;font-size:1rem}
+  .tbl td.p i{margin-left:.35rem}
+  .pe{color:var(--palmd)} .pb{color:var(--turqd)} .pd{color:var(--corald)}
+  .tbl tr.crownrow td:first-child{position:relative}
+  .tbl tr.crownrow td.p{color:var(--corald)}
+
+  /* footnote sticker */
+  .footnote{margin-top:1.6rem;background:var(--white);border:var(--ol) solid var(--inkline);
+    border-radius:1.2rem;padding:1rem 1.3rem;display:flex;gap:1rem;align-items:center;
+    font-size:.93rem;font-weight:600;color:var(--bodytext);line-height:1.45;box-shadow:0 6px 0 0 var(--inkline)}
+  .footnote .fi{width:3rem;height:3rem;border-radius:50%;background:var(--sun);color:var(--inkline);
+    display:grid;place-items:center;flex:0 0 auto;font-size:1.2rem;border:2.5px solid var(--inkline)}
   .footnote b{color:var(--ink)}
-  .statcol{display:flex;flex-direction:column;gap:1rem;margin-top:1.3rem}
-  .stat{background:#fff;border-radius:1rem;padding:1rem 1.2rem;box-shadow:0 10px 28px rgba(10,46,56,.1);
-    display:flex;align-items:center;gap:1.1rem}
-  .stat .big{font-family:var(--serif);font-weight:900;font-size:clamp(2rem,4vw,2.7rem);line-height:1;
-    flex:0 0 auto;min-width:3.6rem;text-align:center}
-  .stat .lbl{font-size:.9rem;color:var(--slate);line-height:1.35}
+
+  /* ===================== stat stickers (ROI) ===================== */
+  .statcol{display:flex;flex-direction:column;gap:1.2rem;margin-top:1.5rem}
+  .stat{background:var(--white);border:var(--ol) solid var(--inkline);border-radius:1.4rem;
+    padding:1.1rem 1.3rem;box-shadow:0 7px 0 0 var(--inkline);display:flex;align-items:center;gap:1.2rem}
+  .stat:nth-child(1){transform:rotate(-1deg)}
+  .stat:nth-child(2){transform:rotate(1deg)}
+  .stat .big{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4vw,2.7rem);line-height:1;
+    flex:0 0 auto;min-width:4rem;text-align:center;color:var(--turqd);
+    background:var(--paper);border:3px solid var(--inkline);border-radius:1rem;padding:.5rem .6rem}
+  .stat .lbl{font-size:.95rem;font-weight:600;color:var(--bodytext);line-height:1.4}
   .stat .lbl b{color:var(--ink)}
 
-  /* ---------- budget table extras ---------- */
-  .tbl tr.cat td{background:var(--seal);color:var(--ink);font-weight:700;
-    font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;padding:.6rem 1rem;border-top:1px solid #D6ECE7}
-  .tbl tr.cat td i{color:var(--corald);margin-right:.5rem}
-  .tbl tr.opt td{background:#FFF8F4}
-  .totalband{margin-top:1.3rem;background:var(--deep);border-radius:1rem;color:#fff;
-    padding:1.2rem 1.4rem;display:flex;flex-wrap:wrap;align-items:center;gap:1.1rem 1.6rem;
-    box-shadow:0 14px 34px rgba(10,46,56,.28)}
-  .totalband .tlbl{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--sea)}
-  .totalband .tbig{font-family:var(--serif);font-weight:900;line-height:1;
-    font-size:clamp(1.9rem,4vw,2.7rem);color:#fff}
-  .totalband .tsub{font-size:.82rem;color:#BFE3DE;line-height:1.35}
-  .totalband .tsub b{color:#fff}
+  /* ===================== budget category rows ===================== */
+  .tbl tr.cat td{background:var(--sun);color:var(--inkline);font-family:var(--display);font-weight:700;
+    font-size:.82rem;letter-spacing:.03em;text-transform:uppercase;padding:.6rem 1rem;border-top:2px solid var(--inkline)}
+  .tbl tr.cat td i{color:var(--corald);margin-right:.5rem;margin-left:0}
+  .tbl tr.opt td{background:#FFF1E8}
+  .tbl tr.opt:nth-child(even) td{background:#FFEADF}
+
+  /* total band */
+  .totalband{margin-top:1.6rem;background:var(--corald);border:var(--ol) solid var(--inkline);
+    border-radius:1.4rem;color:var(--white);padding:1.3rem 1.5rem;display:flex;flex-wrap:wrap;
+    align-items:center;gap:1.1rem 1.8rem;box-shadow:0 8px 0 0 var(--inkline)}
+  .totalband .tlbl{font-family:var(--display);font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+    font-size:.8rem;color:var(--sun)}
+  .totalband .tbig{font-family:var(--display);font-weight:800;line-height:1;
+    font-size:clamp(1.9rem,4vw,2.7rem);color:var(--white)}
+  .totalband .tsub{font-size:.86rem;font-weight:700;color:#FFE7D8;line-height:1.4}
+  .totalband .tsub b{color:var(--white)}
   .totalband .tdiv{flex:1 1 100%;height:0}
 
-  /* ---------- light slide bg ---------- */
-  .slide.light{background:var(--paper)}
-  .slide.tint{background:var(--seal)}
-
-  /* ---------- nav UI ---------- */
+  /* ===================== nav UI ===================== */
   .nav{position:fixed;z-index:30;bottom:1.1rem;left:50%;transform:translateX(-50%);
-    display:flex;align-items:center;gap:1rem;background:rgba(6,51,64,.82);backdrop-filter:blur(8px);
-    padding:.5rem .8rem;border-radius:2rem;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-  .nav button{background:none;border:none;color:#fff;cursor:pointer;font-size:1rem;width:2rem;height:2rem;
-    border-radius:50%;display:grid;place-items:center;transition:background .2s}
-  .nav button:hover{background:rgba(255,255,255,.16)}
+    display:flex;align-items:center;gap:1rem;background:var(--white);
+    border:var(--ol) solid var(--inkline);box-shadow:0 6px 0 0 var(--inkline);
+    padding:.5rem .85rem;border-radius:2rem}
+  .nav button{background:var(--turq);border:2.5px solid var(--inkline);color:var(--white);cursor:pointer;
+    font-size:.95rem;width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;
+    transition:transform .15s, background .2s}
+  .nav button:hover{background:var(--turqd);transform:translateY(-2px)}
   .dots{display:flex;gap:.42rem}
-  .dots i{width:.5rem;height:.5rem;border-radius:50%;background:rgba(255,255,255,.32);cursor:pointer;transition:.2s}
-  .dots i.on{background:var(--coral);transform:scale(1.35)}
-  #counter{color:#fff;font-size:.78rem;font-variant-numeric:tabular-nums;min-width:3.2rem;text-align:center;letter-spacing:.05em}
-  .progress{position:fixed;top:0;left:0;height:3px;background:var(--coral);z-index:31;width:0;transition:width .5s ease}
-  .hint{position:fixed;bottom:1.15rem;right:1.2rem;z-index:30;color:#fff;opacity:.5;font-size:.72rem;
-    background:rgba(6,51,64,.6);padding:.3rem .6rem;border-radius:1rem}
+  .dots i{width:.62rem;height:.62rem;border-radius:50%;background:#CFE6EA;border:2px solid var(--inkline);
+    cursor:pointer;transition:.2s}
+  .dots i.on{background:var(--coral);transform:scale(1.25)}
+  #counter{font-family:var(--display);color:var(--ink);font-size:.82rem;font-weight:700;
+    font-variant-numeric:tabular-nums;min-width:3.4rem;text-align:center;letter-spacing:.03em}
+  .progress{position:fixed;top:0;left:0;height:5px;background:var(--coral);z-index:31;width:0;
+    transition:width .5s ease;border-bottom:2px solid var(--inkline)}
+  .hint{position:fixed;bottom:1.2rem;right:1.2rem;z-index:30;color:var(--ink);font-size:.76rem;
+    font-weight:700;background:var(--sun);border:2.5px solid var(--inkline);box-shadow:0 4px 0 0 var(--inkline);
+    padding:.32rem .7rem;border-radius:1rem}
 
+  /* ===================== responsive ===================== */
   @media (max-width:820px){
     .c3,.c2,.duo,.split,.outings .grid{grid-template-columns:1fr}
-    .split .photo{height:14rem}
-    .rail{grid-template-columns:repeat(3,1fr);gap:1.6rem 0}
+    .split .photo{height:14rem;transform:none}
+    .rail{grid-template-columns:repeat(3,1fr);gap:1.8rem 0}
     .rail::before,.rail::after{display:none}
     .hint{display:none}
-    .slide{place-items:start}
+    .slide{justify-content:flex-start}
+    .card,.chip,.stat{transform:none}
+    .card.hl{transform:scale(1.01)}
+    .tbl th,.tbl td{font-size:.84rem;padding:.7rem .7rem}
+    .float{display:none}
+    /* title-slide sun (top-right) shrinks + tucks into the corner so it never crowds the headline */
+    .slide.hero:not(.sunset) .sun-deco{width:190px!important;height:190px!important;top:-72px!important;right:-72px!important;opacity:.9}
+    /* sunset suns sit low at the bottom (clear of the top-aligned copy) — keep their layout, just trim oversize */
+    .slide.hero.sunset .sun-deco{width:300px!important;height:300px!important}
+    /* slide-13 sun is centered via margin-left:-215px on a 430px box; rescale that offset for the trimmed size */
+    .slide.hero.sunset .sun-deco[style*="margin-left"]{margin-left:-150px!important}
+    .palm-deco{width:150px!important}
   }
+
+  /* ===================== reduced motion ===================== */
   @media (prefers-reduced-motion:reduce){
     .slide{transition:opacity .2s}
+    .sun-deco,.palm-deco,.float{animation:none}
     *{scroll-behavior:auto!important}
   }
 </style>
@@ -218,70 +387,156 @@
 <div class="progress" id="bar"></div>
 <div id="deck">
 
-  <!-- 1. TITLE -->
+  <!-- ============================================================= -->
+  <!-- 1. TITLE  (turquoise / sunny)                                  -->
+  <!-- ============================================================= -->
   <section class="slide hero active">
     <div class="hero-bg"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZMGM8f1g1fvccy9L5dtQFBk2X3tGDxvHBe2MCvsLSbmeRH42ByIrQSdFwC-C2Y9nwjkvnlgtD_WisC9U7LpbgISqgvuR301hAShqJToQmp1VMifJyq5ZPg-zYe_m7ga3P9yWAt2rEzIFhwP3Ts=s4800-w800-h600" alt="Seven Mile Bridge, Florida Keys" onerror="this.style.display='none'"></div>
-    <div class="hero-scrim"></div>
-    <div class="sun" style="width:230px;height:230px;top:-70px;right:60px;background:var(--teal)"></div>
-    <div class="sun" style="width:150px;height:150px;top:-25px;right:95px;background:var(--coral)"></div>
+    <div class="dots-bg"></div>
+
+    <!-- spinning smiley sun -->
+    <svg class="sun-deco" style="top:-110px;right:-80px;width:400px;height:400px" viewBox="0 0 200 200" aria-hidden="true">
+      <g class="ray">
+        <path d="M100 8 L112 40 L88 40 Z"/><path d="M100 192 L112 160 L88 160 Z"/>
+        <path d="M8 100 L40 112 L40 88 Z"/><path d="M192 100 L160 112 L160 88 Z"/>
+        <path d="M35 35 L62 52 L52 62 Z"/><path d="M165 165 L138 148 L148 138 Z"/>
+        <path d="M165 35 L148 62 L138 52 Z"/><path d="M35 165 L52 138 L62 148 Z"/>
+      </g>
+      <circle class="core" cx="100" cy="100" r="56"/>
+      <circle cx="82" cy="92" r="6" fill="#0E2C39"/><circle cx="118" cy="92" r="6" fill="#0E2C39"/>
+      <path d="M80 116 Q100 134 120 116" fill="none" stroke="#0E2C39" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="72" cy="108" r="6" fill="#FF7A4D" opacity=".55"/><circle cx="128" cy="108" r="6" fill="#FF7A4D" opacity=".55"/>
+    </svg>
+
+    <!-- swaying palm bottom-left -->
+    <svg class="palm-deco" style="bottom:-6px;left:-24px;width:280px" viewBox="0 0 240 300" aria-hidden="true">
+      <path d="M118 300 C108 220 96 170 120 110 C126 140 130 200 140 300 Z" fill="#C98A4B" stroke="#0E2C39" stroke-width="6" stroke-linejoin="round"/>
+      <g fill="#2BB673" stroke="#0E2C39" stroke-width="6" stroke-linejoin="round">
+        <path d="M120 110 C70 70 30 78 8 96 C44 92 78 104 120 118 Z"/>
+        <path d="M120 110 C90 50 96 18 116 -6 C112 36 122 68 132 116 Z"/>
+        <path d="M120 110 C170 64 214 70 236 90 C198 86 162 100 124 118 Z"/>
+        <path d="M120 112 C78 96 40 116 22 150 C62 130 96 128 124 122 Z"/>
+        <path d="M120 112 C166 98 206 122 224 156 C182 134 150 130 122 124 Z"/>
+      </g>
+      <circle cx="120" cy="116" r="9" fill="#7A4A22" stroke="#0E2C39" stroke-width="5"/>
+      <circle cx="134" cy="120" r="8" fill="#7A4A22" stroke="#0E2C39" stroke-width="5"/>
+      <circle cx="108" cy="121" r="7" fill="#7A4A22" stroke="#0E2C39" stroke-width="5"/>
+    </svg>
+
+    <!-- floating critters -->
+    <svg class="float fish" style="top:58%;right:7%" viewBox="0 0 120 80" aria-hidden="true">
+      <path d="M78 40 C78 18 50 8 30 16 C8 24 8 56 30 64 C50 72 78 62 78 40 Z" fill="#FF7A4D" stroke="#0E2C39" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M78 40 L112 18 L106 40 L112 62 Z" fill="#FFCA28" stroke="#0E2C39" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="34" cy="34" r="6" fill="#fff" stroke="#0E2C39" stroke-width="3"/><circle cx="33" cy="35" r="2.6" fill="#0E2C39"/>
+    </svg>
+    <svg class="float bird" style="top:13%;left:33%" viewBox="0 0 100 60" aria-hidden="true">
+      <path d="M6 40 Q28 8 50 36 Q72 8 94 40" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+    <svg class="float shell" style="bottom:11%;right:31%" viewBox="0 0 80 80" aria-hidden="true">
+      <path d="M40 72 C8 72 6 36 18 18 C26 6 54 6 62 18 C74 36 72 72 40 72 Z" fill="#FF6F91" stroke="#0E2C39" stroke-width="5" stroke-linejoin="round"/>
+      <g stroke="#0E2C39" stroke-width="4" stroke-linecap="round" opacity=".6"><path d="M40 70 L40 22"/><path d="M40 70 L20 30"/><path d="M40 70 L60 30"/><path d="M40 70 L28 24"/><path d="M40 70 L52 24"/></g>
+      <circle cx="40" cy="18" r="7" fill="#FFCA28" stroke="#0E2C39" stroke-width="4"/>
+    </svg>
+
     <div class="wrap">
-      <div class="eyebrow">A National Parks Road Trip · December 2026</div>
-      <h1 style="margin:.5rem 0 .9rem">The Florida Keys</h1>
-      <p class="lede">Three national parks down one highway — every mile building toward the crown jewel, Dry Tortugas.</p>
+      <span class="eyebrow"><i class="fa-solid fa-route"></i> A National Parks Road Trip · December 2026</span>
+      <h1>The Florida<br><span class="pop">Keys</span></h1>
+      <p class="lede">Three national parks down one sunny highway — every mile building toward the crown jewel, Dry Tortugas.</p>
       <div class="chips">
-        <div class="chip"><b>3</b><span>national parks</span></div>
-        <div class="chip"><b>8</b><span>days</span></div>
-        <div class="chip"><b>113</b><span>highway miles</span></div>
-        <div class="chip star"><b>★</b><span>finale: Fort Jefferson</span></div>
+        <div class="chip"><span class="ci"><i class="fa-solid fa-tree"></i></span><div><b>3</b><span>national parks</span></div></div>
+        <div class="chip"><span class="ci"><i class="fa-solid fa-sun"></i></span><div><b>8</b><span>days</span></div></div>
+        <div class="chip"><span class="ci"><i class="fa-solid fa-road"></i></span><div><b>113</b><span>highway miles</span></div></div>
+        <div class="chip star"><span class="ci"><i class="fa-solid fa-star"></i></span><div><b>Finale</b><span>Fort Jefferson</span></div></div>
       </div>
     </div>
+
+    <svg class="wave-divider" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,50 C180,90 300,10 480,40 C660,70 780,18 960,42 C1140,66 1260,20 1440,48 L1440,90 L0,90 Z" fill="#FFF7E6"/>
+    </svg>
   </section>
 
-  <!-- 2. THREE PARKS -->
+  <!-- ============================================================= -->
+  <!-- 2. THREE PARKS                                                 -->
+  <!-- ============================================================= -->
   <section class="slide light">
+    <div class="dots-bg"></div>
+    <svg class="float fish" style="top:7%;right:5%" viewBox="0 0 120 80" aria-hidden="true">
+      <path d="M78 40 C78 18 50 8 30 16 C8 24 8 56 30 64 C50 72 78 62 78 40 Z" fill="#FF7A4D" stroke="#0E2C39" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M78 40 L112 18 L106 40 L112 62 Z" fill="#FFCA28" stroke="#0E2C39" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="34" cy="34" r="6" fill="#fff" stroke="#0E2C39" stroke-width="3"/><circle cx="33" cy="35" r="2.6" fill="#0E2C39"/>
+    </svg>
     <div class="wrap">
-      <div class="eyebrow">The headliners</div>
-      <h2 style="margin:.4rem 0 .5rem">Three national parks, one road trip</h2>
+      <span class="eyebrow"><i class="fa-solid fa-flag"></i> The headliners</span>
+      <h2>Three national parks, <span class="u">one road trip</span></h2>
       <p class="lede">Two near the Miami end, then the whole week points toward the third — 70 miles past the last island.</p>
       <div class="cards c3">
         <div class="card">
-          <div class="ph"><span class="tag">Day 1 · drive-in</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZPRns-6LcV4D4VuUoiYQm3q68y1XvqBXdO_mwsLA8Rcycm8LNcREmyGJKGFX8xVlOpgEWy4bSwcJjd3yaJEUj_rv4gOE6ZrlCuHFjkgW7NDCHp9VLYtC7V48EZgDVzpD_4Gp9FPTTlSuBE6FQ=s4800-w800-h600" alt="Anhinga Trail, Everglades" onerror="this.style.display='none'"></div>
+          <div class="ph"><span class="badge drive"><i class="fa-solid fa-car-side"></i> Day 1 · drive-in</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZPRns-6LcV4D4VuUoiYQm3q68y1XvqBXdO_mwsLA8Rcycm8LNcREmyGJKGFX8xVlOpgEWy4bSwcJjd3yaJEUj_rv4gOE6ZrlCuHFjkgW7NDCHp9VLYtC7V48EZgDVzpD_4Gp9FPTTlSuBE6FQ=s4800-w800-h600" alt="Anhinga Trail, Everglades" onerror="this.style.display='none'"></div>
+          <span class="icoround"><i class="fa-solid fa-otter"></i></span>
           <div class="card-body"><h3>Everglades</h3><p>The largest subtropical wilderness in the U.S. Alligators and wading birds an arm's length off the boardwalk.</p></div>
         </div>
         <div class="card">
-          <div class="ph"><span class="tag">Day 2 · by boat</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZM97dJuFuQs-7Dh0egT5mpc_mqQKA4v8umeCEncnKTOzuLE4gkd1rr7VxwLs1fTsXMTJZ_l8kxhxtag6ely-C5HiItn2SI6FUxGUf3prKRe-r-5v_q7UyebJ8bUVCrgwK-gODQr3anFrJLqHrtuDdDQBg=s4800-w800-h600" alt="Boca Chita lighthouse, Biscayne" onerror="this.style.display='none'"></div>
+          <div class="ph"><span class="badge boat"><i class="fa-solid fa-sailboat"></i> Day 2 · by boat</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZM97dJuFuQs-7Dh0egT5mpc_mqQKA4v8umeCEncnKTOzuLE4gkd1rr7VxwLs1fTsXMTJZ_l8kxhxtag6ely-C5HiItn2SI6FUxGUf3prKRe-r-5v_q7UyebJ8bUVCrgwK-gODQr3anFrJLqHrtuDdDQBg=s4800-w800-h600" alt="Boca Chita lighthouse, Biscayne" onerror="this.style.display='none'"></div>
+          <span class="icoround"><i class="fa-solid fa-fish-fins"></i></span>
           <div class="card-body"><h3>Biscayne</h3><p>Ninety-five percent underwater — coral reefs, historic shipwrecks, and a lighthouse island reached by boat.</p></div>
         </div>
         <div class="card hl">
-          <div class="ph"><span class="tag star">★ Day 7 · the finale</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZM90I6JzEdDlbteO5oYUEpugrkFohqmC5nfNX7E3MUfFnO8xkUje4BzTWsdx0m5GsQZXdxfOCcnro2_Z1ikFiCGClkbHFvC76upgdHJ0rRU3prqvLm9L9t3UjELH4kQWsyM-_ynZe4_FokgS5Y7iH6FXA=s4800-w800-h600" alt="Fort Jefferson, Dry Tortugas" onerror="this.style.display='none'"></div>
-          <div class="card-body"><h3>Dry Tortugas</h3><div class="meta">The grand finale</div><p>A vast Civil War fort rising out of the turquoise, 70 miles past Key West.</p></div>
+          <svg class="crown" viewBox="0 0 100 70" aria-hidden="true">
+            <path d="M8 60 L14 22 L34 44 L50 10 L66 44 L86 22 L92 60 Z" fill="#FFCA28" stroke="#0E2C39" stroke-width="5" stroke-linejoin="round"/>
+            <rect x="8" y="58" width="84" height="10" rx="3" fill="#FFCA28" stroke="#0E2C39" stroke-width="5"/>
+            <circle cx="50" cy="8" r="6" fill="#FF6F91" stroke="#0E2C39" stroke-width="4"/>
+            <circle cx="14" cy="20" r="5" fill="#FF6F91" stroke="#0E2C39" stroke-width="4"/>
+            <circle cx="86" cy="20" r="5" fill="#FF6F91" stroke="#0E2C39" stroke-width="4"/>
+          </svg>
+          <span class="ribbon"><i class="fa-solid fa-star"></i></span>
+          <div class="ph"><span class="badge star"><i class="fa-solid fa-star"></i> Day 7 · the finale</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZM90I6JzEdDlbteO5oYUEpugrkFohqmC5nfNX7E3MUfFnO8xkUje4BzTWsdx0m5GsQZXdxfOCcnro2_Z1ikFiCGClkbHFvC76upgdHJ0rRU3prqvLm9L9t3UjELH4kQWsyM-_ynZe4_FokgS5Y7iH6FXA=s4800-w800-h600" alt="Fort Jefferson, Dry Tortugas" onerror="this.style.display='none'"></div>
+          <span class="icoround"><i class="fa-solid fa-fort-awesome"></i></span>
+          <div class="card-body"><h3>Dry Tortugas</h3><div class="meta"><i class="fa-solid fa-crown"></i> The grand finale</div><p>A vast Civil War fort rising out of the turquoise, 70 miles past Key West.</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. ROUTE -->
+  <!-- ============================================================= -->
+  <!-- 3. ROUTE                                                       -->
+  <!-- ============================================================= -->
   <section class="slide light">
+    <div class="dots-bg"></div>
+    <svg class="float bird" style="top:10%;right:8%" viewBox="0 0 100 60" aria-hidden="true">
+      <path d="M6 40 Q28 8 50 36 Q72 8 94 40" fill="none" stroke="#0E9BAD" stroke-width="7" stroke-linecap="round"/>
+    </svg>
     <div class="wrap">
-      <div class="eyebrow">The route</div>
-      <h2 style="margin:.4rem 0 .3rem">Down the highway, then out to sea</h2>
+      <span class="eyebrow"><i class="fa-solid fa-map-location-dot"></i> The route</span>
+      <h2>Down the highway, <span class="u">then out to sea</span></h2>
       <div class="rail">
-        <div class="node park"><div class="dot" style="background:var(--glade)"><i class="fa-solid fa-tree"></i><span class="star"><i class="fa-solid fa-star"></i></span></div><div class="nm">Everglades NP</div><div class="nt">Homestead</div></div>
-        <div class="node park"><div class="dot" style="background:var(--teal)"><i class="fa-solid fa-ship"></i><span class="star"><i class="fa-solid fa-star"></i></span></div><div class="nm">Biscayne NP</div><div class="nt">Convoy Point</div></div>
+        <div class="node park"><div class="dot" style="background:var(--palm)"><i class="fa-solid fa-tree"></i><span class="star"><i class="fa-solid fa-star"></i></span></div><div class="nm">Everglades NP</div><div class="nt">Homestead</div></div>
+        <div class="node park"><div class="dot" style="background:var(--turq)"><i class="fa-solid fa-ship"></i><span class="star"><i class="fa-solid fa-star"></i></span></div><div class="nm">Biscayne NP</div><div class="nt">Convoy Point</div></div>
         <div class="node chill sm"><div class="dot" style="background:var(--coral)"><i class="fa-solid fa-umbrella-beach"></i></div><div class="nm">Resort anchor</div><div class="nt">2 chill nights</div></div>
-        <div class="node sm"><div class="dot" style="background:var(--sea)"><i class="fa-solid fa-person-swimming"></i></div><div class="nm">Lower Keys</div><div class="nt">Bahia Honda · Key deer</div></div>
-        <div class="node sm"><div class="dot" style="background:var(--teal)"><i class="fa-solid fa-bed"></i></div><div class="nm">Key West</div><div class="nt">Basecamp · MM 0</div></div>
-        <div class="node park"><div class="dot" style="background:var(--coral)"><i class="fa-solid fa-landmark"></i><span class="star"><i class="fa-solid fa-star"></i></span></div><div class="nm">Dry Tortugas NP</div><div class="nt">70 mi by sea</div></div>
+        <div class="node sm"><div class="dot" style="background:var(--turqd)"><i class="fa-solid fa-person-swimming"></i></div><div class="nm">Lower Keys</div><div class="nt">Bahia Honda · Key deer</div></div>
+        <div class="node sm"><div class="dot" style="background:var(--flamingo)"><i class="fa-solid fa-bed"></i></div><div class="nm">Key West</div><div class="nt">Basecamp · MM 0</div></div>
+        <div class="node park"><div class="dot" style="background:var(--coral)"><i class="fa-solid fa-landmark"></i><span class="star"><i class="fa-solid fa-star"></i></span></div>
+          <svg class="crownmini" viewBox="0 0 100 70" aria-hidden="true">
+            <path d="M8 60 L14 22 L34 44 L50 10 L66 44 L86 22 L92 60 Z" fill="#FFCA28" stroke="#0E2C39" stroke-width="5" stroke-linejoin="round"/>
+            <rect x="8" y="58" width="84" height="10" rx="3" fill="#FFCA28" stroke="#0E2C39" stroke-width="5"/>
+            <circle cx="50" cy="8" r="6" fill="#FF6F91" stroke="#0E2C39" stroke-width="4"/>
+          </svg>
+          <div class="nm">Dry Tortugas NP</div><div class="nt">70 mi by sea</div></div>
       </div>
-      <p class="lede" style="margin-top:2.2rem;font-style:italic">★ marks a national park. Days 1–2 hit the Miami-end parks, days 3–4 are pure resort downtime, then the run south and the Day 7 push to Fort Jefferson.</p>
+      <p class="lede" style="margin-top:2.4rem;font-weight:700">★ marks a national park. Days 1–2 hit the Miami-end parks, days 3–4 are pure resort downtime, then the run south and the Day 7 push to Fort Jefferson.</p>
     </div>
   </section>
 
-  <!-- 4. EVERGLADES -->
+  <!-- ============================================================= -->
+  <!-- 4. EVERGLADES                                                  -->
+  <!-- ============================================================= -->
   <section class="slide tint">
+    <div class="dots-bg"></div>
+    <svg class="float bird" style="top:8%;right:6%" viewBox="0 0 100 60" aria-hidden="true">
+      <path d="M6 40 Q28 8 50 36 Q72 8 94 40" fill="none" stroke="#1B8A53" stroke-width="7" stroke-linecap="round"/>
+    </svg>
     <div class="wrap">
-      <div class="eyebrow">Park 1 of 3 · Day 1</div>
-      <h2 style="margin:.35rem 0 .3rem">Everglades National Park</h2>
+      <span class="eyebrow"><i class="fa-solid fa-tree"></i> Park 1 of 3 · Day 1</span>
+      <h2 style="margin-bottom:.3rem">Everglades National Park</h2>
       <p class="sub">The largest subtropical wilderness in America — right on the drive down from Miami</p>
       <div class="split">
         <ul class="infolist">
@@ -294,11 +549,19 @@
     </div>
   </section>
 
-  <!-- 5. BISCAYNE -->
+  <!-- ============================================================= -->
+  <!-- 5. BISCAYNE                                                    -->
+  <!-- ============================================================= -->
   <section class="slide tint">
+    <div class="dots-bg"></div>
+    <svg class="float fish" style="bottom:8%;left:4%" viewBox="0 0 120 80" aria-hidden="true">
+      <path d="M78 40 C78 18 50 8 30 16 C8 24 8 56 30 64 C50 72 78 62 78 40 Z" fill="#19C3D6" stroke="#0E2C39" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M78 40 L112 18 L106 40 L112 62 Z" fill="#FFCA28" stroke="#0E2C39" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="34" cy="34" r="6" fill="#fff" stroke="#0E2C39" stroke-width="3"/><circle cx="33" cy="35" r="2.6" fill="#0E2C39"/>
+    </svg>
     <div class="wrap">
-      <div class="eyebrow">Park 2 of 3 · Day 2</div>
-      <h2 style="margin:.35rem 0 .3rem">Biscayne National Park</h2>
+      <span class="eyebrow"><i class="fa-solid fa-ship"></i> Park 2 of 3 · Day 2</span>
+      <h2 style="margin-bottom:.3rem">Biscayne National Park</h2>
       <p class="sub">Ninety-five percent underwater — this one you explore by boat</p>
       <div class="split">
         <div class="photo"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZNgJoVTUg7iCMIaF2s5vh5yxbQYZdIij14l7v7_0HLBrkqfCCONvKe4JlUk1C2eURu7xK-Hh1yeSVfqKm8y-gr_pk2r1TAHslcDNwg8lc0q3_5KdH5857GWFcioUV0tCX2Jv4uJJXUyHRgkPOk=s4800-w800-h600" alt="Boca Chita Key, Biscayne National Park" onerror="this.style.display='none'"></div>
@@ -311,28 +574,44 @@
     </div>
   </section>
 
-  <!-- 6. RESORT & CHILL -->
+  <!-- ============================================================= -->
+  <!-- 6. RESORT & CHILL                                              -->
+  <!-- ============================================================= -->
   <section class="slide light">
+    <div class="dots-bg"></div>
+    <svg class="float shell" style="top:9%;right:6%" viewBox="0 0 80 80" aria-hidden="true">
+      <path d="M40 72 C8 72 6 36 18 18 C26 6 54 6 62 18 C74 36 72 72 40 72 Z" fill="#FF6F91" stroke="#0E2C39" stroke-width="5" stroke-linejoin="round"/>
+      <g stroke="#0E2C39" stroke-width="4" stroke-linecap="round" opacity=".6"><path d="M40 70 L40 22"/><path d="M40 70 L20 30"/><path d="M40 70 L60 30"/><path d="M40 70 L28 24"/><path d="M40 70 L52 24"/></g>
+      <circle cx="40" cy="18" r="7" fill="#FFCA28" stroke="#0E2C39" stroke-width="4"/>
+    </svg>
     <div class="wrap">
-      <div class="eyebrow">Days 3–4 · Breathe</div>
-      <h2 style="margin:.35rem 0 .35rem">Resort &amp; chill</h2>
+      <span class="eyebrow"><i class="fa-solid fa-umbrella-beach"></i> Days 3–4 · Breathe</span>
+      <h2 style="margin-bottom:.35rem">Resort &amp; chill</h2>
       <p class="sub">A central base to do nothing — or everything, on your terms</p>
       <div class="cards c3">
         <div class="card hl">
-          <div class="ph"><span class="tag star">★ My pick</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZNaKbJlZ0F8UpfzBfbBFAzBhPNWF1EIxPajmuwkchKG2hZaEZ75aXGTDxn-RrpZL-VerJW2qgVDTz0wnZTdQSjROY6NI92Tk83ttf4Wg1XacNJKRmvUBsdxQhRB5nZ2MdBAElt5HY5iqxrhRU2izbkN6w=s4800-w800-h600" alt="Hawks Cay Resort" onerror="this.style.display='none'"></div>
+          <svg class="crown" viewBox="0 0 100 70" aria-hidden="true">
+            <path d="M8 60 L14 22 L34 44 L50 10 L66 44 L86 22 L92 60 Z" fill="#FFCA28" stroke="#0E2C39" stroke-width="5" stroke-linejoin="round"/>
+            <rect x="8" y="58" width="84" height="10" rx="3" fill="#FFCA28" stroke="#0E2C39" stroke-width="5"/>
+            <circle cx="50" cy="8" r="6" fill="#FF6F91" stroke="#0E2C39" stroke-width="4"/>
+          </svg>
+          <div class="ph"><span class="badge star"><i class="fa-solid fa-star"></i> My pick</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZNaKbJlZ0F8UpfzBfbBFAzBhPNWF1EIxPajmuwkchKG2hZaEZ75aXGTDxn-RrpZL-VerJW2qgVDTz0wnZTdQSjROY6NI92Tk83ttf4Wg1XacNJKRmvUBsdxQhRB5nZ2MdBAElt5HY5iqxrhRU2izbkN6w=s4800-w800-h600" alt="Hawks Cay Resort" onerror="this.style.display='none'"></div>
+          <span class="icoround"><i class="fa-solid fa-water-ladder"></i></span>
           <div class="card-body"><h3>Hawks Cay</h3><div class="meta">Duck Key · MM 61 · 4.1★</div><p>Saltwater lagoon, two pools, and villas big enough for the whole crew — and dead-center on the route.</p></div>
         </div>
         <div class="card">
-          <div class="ph"><span class="tag">4.4★</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZMNhpeQBg_hfaUWvJCjUGMvHbQKSzQdNrYcSurf-3Rv8mVBIU5dAcOoSN0XzKuMCYKYI6uWf_TXdzN5yZ46JJ8HjMfzEVXYq2zcBp2kllkg_aIL5xXROeFQjzeBhp_lzF7k3JrpXgs3mXbXqA=s4800-w800-h600" alt="Cheeca Lodge & Spa" onerror="this.style.display='none'"></div>
-          <div class="card-body"><h3>Cheeca Lodge</h3><div class="meta">Islamorada · MM 82</div><p>Upscale classic on 27 oceanfront acres — spa, fishing pier, and Camp Cheeca for the kids. Books up early.</p></div>
+          <div class="ph"><span class="badge"><i class="fa-solid fa-star"></i> 4.4★</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZMNhpeQBg_hfaUWvJCjUGMvHbQKSzQdNrYcSurf-3Rv8mVBIU5dAcOoSN0XzKuMCYKYI6uWf_TXdzN5yZ46JJ8HjMfzEVXYq2zcBp2kllkg_aIL5xXROeFQjzeBhp_lzF7k3JrpXgs3mXbXqA=s4800-w800-h600" alt="Cheeca Lodge & Spa" onerror="this.style.display='none'"></div>
+          <span class="icoround"><i class="fa-solid fa-spa"></i></span>
+          <div class="card-body"><h3>Cheeca Lodge</h3><div class="meta" style="color:var(--turqd)">Islamorada · MM 82</div><p>Upscale classic on 27 oceanfront acres — spa, fishing pier, and Camp Cheeca for the kids. Books up early.</p></div>
         </div>
         <div class="card">
-          <div class="ph"><span class="tag">4.4★</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZOVa52DO5etVFcEpA0LEJzO95oj8qkOMKkcboCLj0aQAysa1P4ARH5kii-0ZMZD82EdSUlYF6Ji9ABPP91ezBmNJiK1s6jh63SEoErsGFwgOa_vkdNB0g0rqpcwLQrPnyr1AD_eldiUCwJ73WelEyEuAQ=s4800-w800-h600" alt="Isla Bella Beach Resort" onerror="this.style.display='none'"></div>
-          <div class="card-body"><h3>Isla Bella</h3><div class="meta">Marathon · MM 47</div><p>Sleek and modern; every room oceanfront, with beach games and a sunset bar. Closest to the Dry Tortugas launch.</p></div>
+          <div class="ph"><span class="badge"><i class="fa-solid fa-star"></i> 4.4★</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZOVa52DO5etVFcEpA0LEJzO95oj8qkOMKkcboCLj0aQAysa1P4ARH5kii-0ZMZD82EdSUlYF6Ji9ABPP91ezBmNJiK1s6jh63SEoErsGFwgOa_vkdNB0g0rqpcwLQrPnyr1AD_eldiUCwJ73WelEyEuAQ=s4800-w800-h600" alt="Isla Bella Beach Resort" onerror="this.style.display='none'"></div>
+          <span class="icoround"><i class="fa-solid fa-umbrella-beach"></i></span>
+          <div class="card-body"><h3>Isla Bella</h3><div class="meta" style="color:var(--turqd)">Marathon · MM 47</div><p>Sleek and modern; every room oceanfront, with beach games and a sunset bar. Closest to the Dry Tortugas launch.</p></div>
         </div>
       </div>
       <div class="outings">
-        <div class="t">Feel like doing something? All optional, all close by —</div>
+        <div class="t"><i class="fa-solid fa-hand-sparkles"></i> &nbsp;Feel like doing something? All optional, all close by —</div>
         <div class="grid">
           <div class="o"><div class="oi"><i class="fa-solid fa-person-swimming"></i></div><div><b>Reef snorkel</b><small>Marine Sanctuary</small></div></div>
           <div class="o"><div class="oi"><i class="fa-solid fa-fish"></i></div><div><b>Robbie's tarpon</b><small>Islamorada</small></div></div>
@@ -343,51 +622,91 @@
     </div>
   </section>
 
-  <!-- 7. RUN SOUTH & KEY WEST -->
+  <!-- ============================================================= -->
+  <!-- 7. RUN SOUTH & KEY WEST                                        -->
+  <!-- ============================================================= -->
   <section class="slide light">
+    <div class="dots-bg"></div>
+    <svg class="float fish" style="bottom:10%;right:5%" viewBox="0 0 120 80" aria-hidden="true">
+      <path d="M78 40 C78 18 50 8 30 16 C8 24 8 56 30 64 C50 72 78 62 78 40 Z" fill="#FF7A4D" stroke="#0E2C39" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M78 40 L112 18 L106 40 L112 62 Z" fill="#FFCA28" stroke="#0E2C39" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="34" cy="34" r="6" fill="#fff" stroke="#0E2C39" stroke-width="3"/><circle cx="33" cy="35" r="2.6" fill="#0E2C39"/>
+    </svg>
     <div class="wrap">
-      <div class="eyebrow">Days 5–6</div>
-      <h2 style="margin:.35rem 0 .35rem">The run south &amp; Key West</h2>
+      <span class="eyebrow"><i class="fa-solid fa-car-side"></i> Days 5–6</span>
+      <h2 style="margin-bottom:.35rem">The run south &amp; Key West</h2>
       <p class="sub">An easy drive down to the island that launches the finale</p>
       <div class="cards c2">
         <div class="card">
-          <div class="ph"><span class="tag">Day 5</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZP5rMzvURhnLn1JZag8Bu8TR3Mc1FpOYL6LSaYoXeZR91B3Jl6eI5QGkyXjK2Hr8M5aeqoaj5i7ihR-JCl_BU9VPU2_ySIvn47RKMc0ehjGB_L1zaPSH77kXxTUBq6fm4CyRVs5x0bt7hPg=s4800-w800-h600" alt="Bahia Honda State Park beach" onerror="this.style.display='none'"></div>
+          <div class="ph"><span class="badge day"><i class="fa-solid fa-road"></i> Day 5</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZP5rMzvURhnLn1JZag8Bu8TR3Mc1FpOYL6LSaYoXeZR91B3Jl6eI5QGkyXjK2Hr8M5aeqoaj5i7ihR-JCl_BU9VPU2_ySIvn47RKMc0ehjGB_L1zaPSH77kXxTUBq6fm4CyRVs5x0bt7hPg=s4800-w800-h600" alt="Bahia Honda State Park beach" onerror="this.style.display='none'"></div>
+          <span class="icoround"><i class="fa-solid fa-umbrella-beach"></i></span>
           <div class="card-body"><h3>The scenic run south</h3><p>Cruise the Seven Mile Bridge, stop for Bahia Honda's beach, and watch for tiny Key deer at the National Key Deer Refuge on Big Pine — then roll into Key West.</p></div>
         </div>
         <div class="card">
-          <div class="ph"><span class="tag">Day 6</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZPTJHYY3-orJTSIC05bL3pNVuP5hYXNg91L5qVtkWAIfunzFZOq0z1p5SAdgxprwaX90TvfEipXTjLNUYo1mCCRrMobIcvpIlfyffWhJmR68iilMHf3e3hfE2f9IVG9pF8DfU48Srgr6thk3A=s4800-w800-h600" alt="Key West Mallory Square" onerror="this.style.display='none'"></div>
+          <div class="ph"><span class="badge day"><i class="fa-solid fa-martini-glass-citrus"></i> Day 6</span><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZPTJHYY3-orJTSIC05bL3pNVuP5hYXNg91L5qVtkWAIfunzFZOq0z1p5SAdgxprwaX90TvfEipXTjLNUYo1mCCRrMobIcvpIlfyffWhJmR68iilMHf3e3hfE2f9IVG9pF8DfU48Srgr6thk3A=s4800-w800-h600" alt="Key West Mallory Square" onerror="this.style.display='none'"></div>
+          <span class="icoround"><i class="fa-solid fa-cat"></i></span>
           <div class="card-body"><h3>Key West, Old Town</h3><p>Hemingway House and its six-toed cats, the Southernmost Point, Duval Street, and the Mallory Square sunset celebration — then rest up for the big day.</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 8. PINNACLE -->
-  <section class="slide hero">
+  <!-- ============================================================= -->
+  <!-- 8. PINNACLE  (sunset hero)                                     -->
+  <!-- ============================================================= -->
+  <section class="slide hero sunset">
     <div class="hero-bg"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZNJKosvDBAxY8TvSh7kP5FDYGcxhugBtv5s-zplHM0LjDZ-LFRQPGNtDJ0tJhpjkzSKghzuxr-mfDL-UgtSTdbxZoNgHsWF_H2DZ2HGHvEC9cs9RmzliGBAyehD205EOfVU5UCg4T4OPPZi_w=s4800-w800-h600" alt="Fort Jefferson aerial" onerror="this.style.display='none'"></div>
     <div class="hero-scrim"></div>
+    <div class="dots-bg"></div>
+
+    <!-- large low sun for the payoff -->
+    <svg class="sun-deco" style="bottom:-150px;right:-60px;width:430px;height:430px;top:auto" viewBox="0 0 200 200" aria-hidden="true">
+      <g class="ray" style="fill:#FFCA28">
+        <path d="M100 8 L112 40 L88 40 Z"/><path d="M100 192 L112 160 L88 160 Z"/>
+        <path d="M8 100 L40 112 L40 88 Z"/><path d="M192 100 L160 112 L160 88 Z"/>
+        <path d="M35 35 L62 52 L52 62 Z"/><path d="M165 165 L138 148 L148 138 Z"/>
+        <path d="M165 35 L148 62 L138 52 Z"/><path d="M35 165 L52 138 L62 148 Z"/>
+      </g>
+      <circle class="core" cx="100" cy="100" r="56"/>
+      <circle cx="82" cy="92" r="6" fill="#0E2C39"/><circle cx="118" cy="92" r="6" fill="#0E2C39"/>
+      <path d="M80 116 Q100 134 120 116" fill="none" stroke="#0E2C39" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+
+    <!-- crown over the pinnacle -->
+    <svg class="float bird" style="top:12%;left:36%" viewBox="0 0 100 60" aria-hidden="true">
+      <path d="M6 40 Q28 8 50 36 Q72 8 94 40" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+
     <div class="wrap">
-      <div class="eyebrow"><i class="fa-solid fa-star"></i> The Pinnacle · Day 7</div>
-      <h1 style="margin:.4rem 0 .1rem">Dry Tortugas</h1>
-      <div class="sub" style="color:var(--sea);font-size:clamp(1.2rem,2.4vw,1.7rem);margin-bottom:.9rem">National Park</div>
-      <p class="lede" style="max-width:46ch">Seventy miles west of Key West, a massive Civil War fort rises straight out of the turquoise. Empty beaches, some of the clearest reef in the country, and a horizon with nothing else on it.</p>
+      <span class="eyebrow"><i class="fa-solid fa-crown"></i> The Pinnacle · Day 7</span>
+      <h1 style="margin-top:1rem">Dry Tortugas</h1>
+      <div class="sub" style="font-size:clamp(1.2rem,2.4vw,1.7rem);margin:.7rem 0 1rem;color:#fff;text-shadow:0 1px 0 rgba(14,44,57,.4)">National Park</div>
+      <p class="lede">Seventy miles west of Key West, a massive Civil War fort rises straight out of the turquoise. Empty beaches, some of the clearest reef in the country, and a horizon with nothing else on it.</p>
       <div class="chips">
-        <div class="chip"><span><i class="fa-solid fa-star" style="color:var(--coral)"></i>&nbsp; Tour Fort Jefferson</span></div>
-        <div class="chip"><span><i class="fa-solid fa-star" style="color:var(--coral)"></i>&nbsp; Snorkel the moat wall</span></div>
-        <div class="chip"><span><i class="fa-solid fa-star" style="color:var(--coral)"></i>&nbsp; Frigatebirds &amp; sea turtles</span></div>
-        <div class="chip"><span><i class="fa-solid fa-star" style="color:var(--coral)"></i>&nbsp; One of America's least-visited parks</span></div>
+        <div class="chip todo"><span class="ci"><i class="fa-solid fa-fort-awesome"></i></span><span class="ctxt">Tour Fort Jefferson</span></div>
+        <div class="chip todo"><span class="ci"><i class="fa-solid fa-person-swimming"></i></span><span class="ctxt">Snorkel the moat wall</span></div>
+        <div class="chip todo"><span class="ci"><i class="fa-solid fa-dove"></i></span><span class="ctxt">Frigatebirds &amp; sea turtles</span></div>
+        <div class="chip todo"><span class="ci"><i class="fa-solid fa-star"></i></span><span class="ctxt">One of America's least-visited parks</span></div>
       </div>
     </div>
   </section>
 
-  <!-- 9. LOGISTICS -->
+  <!-- ============================================================= -->
+  <!-- 9. LOGISTICS                                                   -->
+  <!-- ============================================================= -->
   <section class="slide light">
+    <div class="dots-bg"></div>
+    <svg class="float fish" style="top:7%;right:5%" viewBox="0 0 120 80" aria-hidden="true">
+      <path d="M78 40 C78 18 50 8 30 16 C8 24 8 56 30 64 C50 72 78 62 78 40 Z" fill="#19C3D6" stroke="#0E2C39" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M78 40 L112 18 L106 40 L112 62 Z" fill="#FFCA28" stroke="#0E2C39" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="34" cy="34" r="6" fill="#fff" stroke="#0E2C39" stroke-width="3"/><circle cx="33" cy="35" r="2.6" fill="#0E2C39"/>
+    </svg>
     <div class="wrap">
-      <div class="eyebrow">The pinnacle · how to pull it off</div>
-      <h2 style="margin:.35rem 0 .2rem">A day at Fort Jefferson</h2>
+      <span class="eyebrow"><i class="fa-solid fa-anchor"></i> The pinnacle · how to pull it off</span>
+      <h2 style="margin-bottom:.2rem">A day at <span class="u">Fort Jefferson</span></h2>
       <div class="duo">
         <div>
-          <div class="label">The Yankee Freedom ferry day</div>
+          <div class="label"><i class="fa-solid fa-ship"></i> The Yankee Freedom ferry day</div>
           <ul class="tl">
             <li><b>7:00a</b><span>Check in — Key West Historic Seaport, 100 Grinnell St</span></li>
             <li><b>8:00a</b><span>Depart — ~2.5 hrs across the open Gulf</span></li>
@@ -397,7 +716,7 @@
           </ul>
         </div>
         <div class="book">
-          <div class="t">Before you go</div>
+          <div class="t"><i class="fa-solid fa-clipboard-check"></i> Before you go</div>
           <ul>
             <li><span class="bi"><i class="fa-solid fa-dollar-sign"></i></span><p>$250 / adult (2026) — includes park entry, breakfast, lunch, and snorkel gear.</p></li>
             <li><span class="bi"><i class="fa-solid fa-ticket"></i></span><p>Sells out weeks ahead. Dates release 6 months out on the first weekday of each month — book the moment yours opens.</p></li>
@@ -409,39 +728,57 @@
     </div>
   </section>
 
-  <!-- 10. PARKS TABLE -->
+  <!-- ============================================================= -->
+  <!-- 10. PARKS TABLE                                                -->
+  <!-- ============================================================= -->
   <section class="slide light">
+    <div class="dots-bg"></div>
+    <svg class="float shell" style="top:9%;right:6%" viewBox="0 0 80 80" aria-hidden="true">
+      <path d="M40 72 C8 72 6 36 18 18 C26 6 54 6 62 18 C74 36 72 72 40 72 Z" fill="#FF6F91" stroke="#0E2C39" stroke-width="5" stroke-linejoin="round"/>
+      <g stroke="#0E2C39" stroke-width="4" stroke-linecap="round" opacity=".6"><path d="M40 70 L40 22"/><path d="M40 70 L20 30"/><path d="M40 70 L60 30"/></g>
+      <circle cx="40" cy="18" r="7" fill="#FFCA28" stroke="#0E2C39" stroke-width="4"/>
+    </svg>
     <div class="wrap">
-      <div class="eyebrow">At a glance</div>
-      <h2 style="margin:.35rem 0 .2rem">The three parks, side by side</h2>
-      <table class="tbl">
-        <thead><tr><th>Park</th><th>How you visit</th><th>Time</th><th>Cost</th><th>Signature moment</th></tr></thead>
-        <tbody>
-          <tr><td class="p pe">Everglades</td><td>Drive-in (Homestead)</td><td>Half day</td><td>$30 / vehicle</td><td>Gators on the Anhinga Trail</td></tr>
-          <tr><td class="p pb">Biscayne</td><td>Boat / snorkel tour</td><td>Half–full day</td><td>Free entry + tour fee</td><td>Reef &amp; Boca Chita lighthouse</td></tr>
-          <tr><td class="p pd">Dry Tortugas</td><td>Ferry from Key West</td><td>Full day</td><td>~$250 / person</td><td>Fort Jefferson &amp; empty reefs</td></tr>
-        </tbody>
-      </table>
+      <span class="eyebrow"><i class="fa-solid fa-table-list"></i> At a glance</span>
+      <h2 style="margin-bottom:.2rem">The three parks, <span class="u">side by side</span></h2>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Park</th><th>How you visit</th><th>Time</th><th>Cost</th><th>Signature moment</th></tr></thead>
+          <tbody>
+            <tr><td class="p pe">Everglades</td><td>Drive-in (Homestead)</td><td>Half day</td><td>$30 / vehicle</td><td>Gators on the Anhinga Trail</td></tr>
+            <tr><td class="p pb">Biscayne</td><td>Boat / snorkel tour</td><td>Half–full day</td><td>Free entry + tour fee</td><td>Reef &amp; Boca Chita lighthouse</td></tr>
+            <tr class="crownrow"><td class="p pd">Dry Tortugas <i class="fa-solid fa-crown" style="color:var(--sun);-webkit-text-stroke:.6px #0E2C39"></i></td><td>Ferry from Key West</td><td>Full day</td><td>~$250 / person</td><td>Fort Jefferson &amp; empty reefs</td></tr>
+          </tbody>
+        </table>
+      </div>
       <div class="footnote"><div class="fi"><i class="fa-solid fa-sun"></i></div><div><b>Day 8 — fly home.</b> Sleep in after the big day, one last Cuban coffee, then out of Key West (EYW) or the drive back to Miami (~3.5 hrs).</div></div>
     </div>
   </section>
 
-  <!-- 11. SWIM LESSONS ROI -->
+  <!-- ============================================================= -->
+  <!-- 11. SWIM LESSONS ROI                                           -->
+  <!-- ============================================================= -->
   <section class="slide tint">
+    <div class="dots-bg"></div>
+    <svg class="float fish" style="bottom:9%;left:4%" viewBox="0 0 120 80" aria-hidden="true">
+      <path d="M78 40 C78 18 50 8 30 16 C8 24 8 56 30 64 C50 72 78 62 78 40 Z" fill="#19C3D6" stroke="#0E2C39" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M78 40 L112 18 L106 40 L112 62 Z" fill="#FFCA28" stroke="#0E2C39" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="34" cy="34" r="6" fill="#fff" stroke="#0E2C39" stroke-width="3"/><circle cx="33" cy="35" r="2.6" fill="#0E2C39"/>
+    </svg>
     <div class="wrap">
-      <div class="eyebrow">The payoff · return on the swim lessons</div>
-      <h2 style="margin:.35rem 0 .35rem">Where the swim lessons finally cash in</h2>
+      <span class="eyebrow"><i class="fa-solid fa-arrow-trend-up"></i> The payoff · return on the swim lessons</span>
+      <h2 style="margin-bottom:.35rem">Where the swim lessons <span class="u">finally cash in</span></h2>
       <p class="sub">The kids are already in lessons — the hard part's done and paid for. This trip is where that skill earns its keep.</p>
       <div class="duo">
         <div>
-          <div class="label">The math</div>
+          <div class="label"><i class="fa-solid fa-calculator"></i> The math</div>
           <div class="statcol">
-            <div class="stat"><div class="big" style="color:var(--teal);font-size:clamp(1.5rem,3vw,2rem)">Banked</div><div class="lbl"><b>The lessons are already bought</b> and the skills are learned — this trip needs zero new investment, just water.</div></div>
-            <div class="stat"><div class="big" style="color:var(--coral)">5+</div><div class="lbl"><b>Distinct water adventures</b> here that put those skills straight to work — the real return on every lesson logged.</div></div>
+            <div class="stat"><div class="big" style="font-size:clamp(1.4rem,3vw,1.9rem);color:var(--turqd)">Banked</div><div class="lbl"><b>The lessons are already bought</b> and the skills are learned — this trip needs zero new investment, just water.</div></div>
+            <div class="stat"><div class="big" style="color:var(--corald)">5+</div><div class="lbl"><b>Distinct water adventures</b> here that put those skills straight to work — the real return on every lesson logged.</div></div>
           </div>
         </div>
         <div class="book">
-          <div class="t">Where the skill cashes in</div>
+          <div class="t"><i class="fa-solid fa-piggy-bank"></i> Where the skill cashes in</div>
           <ul>
             <li><span class="bi"><i class="fa-solid fa-circle-check"></i></span><p>Snorkeling the reef at Pennekamp — the Christ of the Abyss statue.</p></li>
             <li><span class="bi"><i class="fa-solid fa-circle-check"></i></span><p>Biscayne's reef &amp; shipwreck snorkel tour.</p></li>
@@ -455,45 +792,50 @@
     </div>
   </section>
 
-  <!-- 12. TRIP BUDGET -->
+  <!-- ============================================================= -->
+  <!-- 12. TRIP BUDGET                                                -->
+  <!-- ============================================================= -->
   <section class="slide light">
+    <div class="dots-bg"></div>
     <div class="wrap">
-      <div class="eyebrow">What it costs · the bottom line</div>
-      <h2 style="margin:.35rem 0 .35rem">Itemized — what the week runs</h2>
+      <span class="eyebrow"><i class="fa-solid fa-receipt"></i> What it costs · the bottom line</span>
+      <h2 style="margin-bottom:.35rem">Itemized — <span class="u">what the week runs</span></h2>
       <p class="sub">Estimated for a family of 4 · 8 days / 7 nights · December 2026 · USD</p>
-      <table class="tbl">
-        <thead><tr><th>Item</th><th>What it covers</th><th style="text-align:right">Estimated cost</th></tr></thead>
-        <tbody>
-          <tr class="cat"><td colspan="3"><i class="fa-solid fa-plane"></i>Getting there</td></tr>
-          <tr><td>Round-trip flights · 4 seats to Miami</td><td>4 domestic tickets — varies by home city ($320–480 ea)</td><td class="p pe" style="text-align:right">$1,280–1,920</td></tr>
-          <tr><td>Rental SUV / minivan · 8 days</td><td>From MIA, incl. FL airport taxes &amp; fees (~$65–110/day)</td><td class="p pe" style="text-align:right">$700–1,320</td></tr>
-          <tr><td>Fuel</td><td>~450–550 road miles · US-1 to Key West + local</td><td class="p pe" style="text-align:right">$50–84</td></tr>
-          <tr><td>Parking</td><td>Key West garage (ferry day) + Hawks Cay self-park</td><td class="p pe" style="text-align:right">$90–280</td></tr>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Item</th><th>What it covers</th><th style="text-align:right">Estimated cost</th></tr></thead>
+          <tbody>
+            <tr class="cat"><td colspan="3"><i class="fa-solid fa-plane"></i>Getting there</td></tr>
+            <tr><td>Round-trip flights · 4 seats to Miami</td><td>4 domestic tickets — varies by home city ($320–480 ea)</td><td class="p pe" style="text-align:right">$1,280–1,920</td></tr>
+            <tr><td>Rental SUV / minivan · 8 days</td><td>From MIA, incl. FL airport taxes &amp; fees (~$65–110/day)</td><td class="p pe" style="text-align:right">$700–1,320</td></tr>
+            <tr><td>Fuel</td><td>~450–550 road miles · US-1 to Key West + local</td><td class="p pe" style="text-align:right">$50–84</td></tr>
+            <tr><td>Parking</td><td>Key West garage (ferry day) + Hawks Cay self-park</td><td class="p pe" style="text-align:right">$90–280</td></tr>
 
-          <tr class="cat"><td colspan="3"><i class="fa-solid fa-bed"></i>Lodging · 7 nights</td></tr>
-          <tr><td>Key Largo / Upper Keys · 2 nights</td><td>Playa Largo or Baker's Cay — family room ($400–650/nt)</td><td class="p pb" style="text-align:right">$800–1,300</td></tr>
-          <tr><td>Hawks Cay, Duck Key · 2 nights</td><td>Resort room or 2BR villa ($450–750/nt)</td><td class="p pb" style="text-align:right">$900–1,500</td></tr>
-          <tr><td>Key West, Old Town · 3 nights</td><td>Mid-upscale family room near Duval ($400–650/nt)</td><td class="p pb" style="text-align:right">$1,200–1,950</td></tr>
-          <tr><td>Lodging tax + resort fees</td><td>12.5% Monroe County tax + ~$50–62/nt resort fees</td><td class="p pb" style="text-align:right">$500–750</td></tr>
+            <tr class="cat"><td colspan="3"><i class="fa-solid fa-bed"></i>Lodging · 7 nights</td></tr>
+            <tr><td>Key Largo / Upper Keys · 2 nights</td><td>Playa Largo or Baker's Cay — family room ($400–650/nt)</td><td class="p pb" style="text-align:right">$800–1,300</td></tr>
+            <tr><td>Hawks Cay, Duck Key · 2 nights</td><td>Resort room or 2BR villa ($450–750/nt)</td><td class="p pb" style="text-align:right">$900–1,500</td></tr>
+            <tr><td>Key West, Old Town · 3 nights</td><td>Mid-upscale family room near Duval ($400–650/nt)</td><td class="p pb" style="text-align:right">$1,200–1,950</td></tr>
+            <tr><td>Lodging tax + resort fees</td><td>12.5% Monroe County tax + ~$50–62/nt resort fees</td><td class="p pb" style="text-align:right">$500–750</td></tr>
 
-          <tr class="cat"><td colspan="3"><i class="fa-solid fa-ship"></i>Parks &amp; ferries</td></tr>
-          <tr><td>Dry Tortugas · Yankee Freedom III ferry</td><td>2 adults $250 + 2 kids $195 — entry, meals &amp; gear bundled</td><td class="p pd" style="text-align:right">$890</td></tr>
-          <tr><td>America the Beautiful annual pass</td><td>Covers Everglades vehicle fee (swaps the $30 line)</td><td class="p pd" style="text-align:right">$80</td></tr>
-          <tr><td>Biscayne NP Institute snorkel tour</td><td>$115/person reef &amp; shipwreck trip (ages 8+)</td><td class="p pd" style="text-align:right">$436–460</td></tr>
+            <tr class="cat"><td colspan="3"><i class="fa-solid fa-ship"></i>Parks &amp; ferries</td></tr>
+            <tr><td>Dry Tortugas · Yankee Freedom III ferry</td><td>2 adults $250 + 2 kids $195 — entry, meals &amp; gear bundled</td><td class="p pd" style="text-align:right">$890</td></tr>
+            <tr><td>America the Beautiful annual pass</td><td>Covers Everglades vehicle fee (swaps the $30 line)</td><td class="p pd" style="text-align:right">$80</td></tr>
+            <tr><td>Biscayne NP Institute snorkel tour</td><td>$115/person reef &amp; shipwreck trip (ages 8+)</td><td class="p pd" style="text-align:right">$436–460</td></tr>
 
-          <tr class="cat"><td colspan="3"><i class="fa-solid fa-utensils"></i>Food &amp; extras</td></tr>
-          <tr><td>Daily family meals · ~7.3 days</td><td>Casual to sit-down seafood (~$140–320/day for 4)</td><td class="p pb" style="text-align:right">$1,040–2,360</td></tr>
-          <tr><td>Treats · Cuban coffee, ice cream, key lime pie</td><td>Sunset &amp; snack stops across the trip</td><td class="p pb" style="text-align:right">$90–200</td></tr>
-          <tr><td>Souvenirs / misc buffer</td><td>T-shirts, kids' trinkets, NPS gift-shop items</td><td class="p pb" style="text-align:right">$100–300</td></tr>
+            <tr class="cat"><td colspan="3"><i class="fa-solid fa-utensils"></i>Food &amp; extras</td></tr>
+            <tr><td>Daily family meals · ~7.3 days</td><td>Casual to sit-down seafood (~$140–320/day for 4)</td><td class="p pb" style="text-align:right">$1,040–2,360</td></tr>
+            <tr><td>Treats · Cuban coffee, ice cream, key lime pie</td><td>Sunset &amp; snack stops across the trip</td><td class="p pb" style="text-align:right">$90–200</td></tr>
+            <tr><td>Souvenirs / misc buffer</td><td>T-shirts, kids' trinkets, NPS gift-shop items</td><td class="p pb" style="text-align:right">$100–300</td></tr>
 
-          <tr class="cat"><td colspan="3"><i class="fa-solid fa-circle-plus"></i>Optional add-ons (not in the total)</td></tr>
-          <tr class="opt"><td>Travel insurance</td><td>Comprehensive family plan (~4–10% of trip cost)</td><td class="p pd" style="text-align:right">$280–720</td></tr>
-          <tr class="opt"><td>John Pennekamp / Christ of the Abyss snorkel</td><td>Key Largo reef tour ($46–75/person)</td><td class="p pd" style="text-align:right">$184–300</td></tr>
-          <tr class="opt"><td>Dolphin Research Center admission</td><td>Grassy Key — 2 adults $35 + 2 kids $25</td><td class="p pd" style="text-align:right">$120</td></tr>
-          <tr class="opt"><td>The Turtle Hospital guided tour</td><td>Marathon — 90-min tour, 2 adults + 2 kids</td><td class="p pd" style="text-align:right">$90–114</td></tr>
-          <tr class="opt"><td>Robbie's of Islamorada · tarpon feeding</td><td>Dock admission + fish buckets — kid favorite</td><td class="p pd" style="text-align:right">$16–30</td></tr>
-        </tbody>
-      </table>
+            <tr class="cat"><td colspan="3"><i class="fa-solid fa-circle-plus"></i>Optional add-ons (not in the total)</td></tr>
+            <tr class="opt"><td>Travel insurance</td><td>Comprehensive family plan (~4–10% of trip cost)</td><td class="p pd" style="text-align:right">$280–720</td></tr>
+            <tr class="opt"><td>John Pennekamp / Christ of the Abyss snorkel</td><td>Key Largo reef tour ($46–75/person)</td><td class="p pd" style="text-align:right">$184–300</td></tr>
+            <tr class="opt"><td>Dolphin Research Center admission</td><td>Grassy Key — 2 adults $35 + 2 kids $25</td><td class="p pd" style="text-align:right">$120</td></tr>
+            <tr class="opt"><td>The Turtle Hospital guided tour</td><td>Marathon — 90-min tour, 2 adults + 2 kids</td><td class="p pd" style="text-align:right">$90–114</td></tr>
+            <tr class="opt"><td>Robbie's of Islamorada · tarpon feeding</td><td>Dock admission + fish buckets — kid favorite</td><td class="p pd" style="text-align:right">$16–30</td></tr>
+          </tbody>
+        </table>
+      </div>
 
       <div class="totalband">
         <div>
@@ -506,18 +848,53 @@
         </div>
       </div>
 
-      <div class="footnote"><div class="fi"><i class="fa-solid fa-receipt"></i></div><div><b>All December 2026 estimates, not quotes.</b> Family of 4 (2 adults + 2 kids) in one room/suite per stop. December is <b>peak Keys season</b> — the Dec 23–Jan 1 week runs well above these ranges. <b>Flights vary by home city.</b> The $80 America the Beautiful pass is swapped in for per-park entry fees. Book 6–9 months out to land near the low end.</div></div>
+      <div class="footnote"><div class="fi"><i class="fa-solid fa-circle-info"></i></div><div><b>All December 2026 estimates, not quotes.</b> Family of 4 (2 adults + 2 kids) in one room/suite per stop. December is <b>peak Keys season</b> — the Dec 23–Jan 1 week runs well above these ranges. <b>Flights vary by home city.</b> The $80 America the Beautiful pass is swapped in for per-park entry fees. Book 6–9 months out to land near the low end.</div></div>
     </div>
   </section>
 
-  <!-- 13. CLOSING -->
-  <section class="slide hero">
+  <!-- ============================================================= -->
+  <!-- 13. CLOSING  (sunset hero + crown)                             -->
+  <!-- ============================================================= -->
+  <section class="slide hero sunset">
     <div class="hero-bg"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZP6I12Und_0a5jnRxT-QBYX8URS-GKfw3Ve-Zj33jwel3jsPSYU0aZemUXq-pFgJG585O1ytgYxopuFqAYTRyUQ7SneofEzTdobuXrrhjvufQN-qxBheguwZxFbLY5e3pKuoATtj-zU08ZbNrM=s4800-w800-h600" alt="Key West sunset at Mallory Square" onerror="this.style.display='none'"></div>
     <div class="hero-scrim"></div>
+    <div class="dots-bg"></div>
+
+    <!-- large low sun -->
+    <svg class="sun-deco" style="bottom:-160px;left:50%;margin-left:-215px;width:430px;height:430px;top:auto" viewBox="0 0 200 200" aria-hidden="true">
+      <g class="ray" style="fill:#FFCA28">
+        <path d="M100 8 L112 40 L88 40 Z"/><path d="M100 192 L112 160 L88 160 Z"/>
+        <path d="M8 100 L40 112 L40 88 Z"/><path d="M192 100 L160 112 L160 88 Z"/>
+        <path d="M35 35 L62 52 L52 62 Z"/><path d="M165 165 L138 148 L148 138 Z"/>
+        <path d="M165 35 L148 62 L138 52 Z"/><path d="M35 165 L52 138 L62 148 Z"/>
+      </g>
+      <circle class="core" cx="100" cy="100" r="56"/>
+      <circle cx="82" cy="92" r="6" fill="#0E2C39"/><circle cx="118" cy="92" r="6" fill="#0E2C39"/>
+      <path d="M80 116 Q100 134 120 116" fill="none" stroke="#0E2C39" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+
+    <!-- waving palm + critters -->
+    <svg class="palm-deco" style="bottom:-6px;right:-30px;width:240px;transform:scaleX(-1)" viewBox="0 0 240 300" aria-hidden="true">
+      <path d="M118 300 C108 220 96 170 120 110 C126 140 130 200 140 300 Z" fill="#C98A4B" stroke="#0E2C39" stroke-width="6" stroke-linejoin="round"/>
+      <g fill="#2BB673" stroke="#0E2C39" stroke-width="6" stroke-linejoin="round">
+        <path d="M120 110 C70 70 30 78 8 96 C44 92 78 104 120 118 Z"/>
+        <path d="M120 110 C90 50 96 18 116 -6 C112 36 122 68 132 116 Z"/>
+        <path d="M120 110 C170 64 214 70 236 90 C198 86 162 100 124 118 Z"/>
+      </g>
+      <circle cx="120" cy="116" r="9" fill="#7A4A22" stroke="#0E2C39" stroke-width="5"/>
+    </svg>
+    <svg class="float bird" style="top:14%;left:30%" viewBox="0 0 100 60" aria-hidden="true">
+      <path d="M6 40 Q28 8 50 36 Q72 8 94 40" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+    <svg class="float shell" style="top:22%;right:14%" viewBox="0 0 80 80" aria-hidden="true">
+      <path d="M40 72 C8 72 6 36 18 18 C26 6 54 6 62 18 C74 36 72 72 40 72 Z" fill="#FF6F91" stroke="#0E2C39" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="40" cy="18" r="7" fill="#FFCA28" stroke="#0E2C39" stroke-width="4"/>
+    </svg>
+
     <div class="wrap">
-      <div class="eyebrow">See you at Fort Jefferson</div>
-      <h1 style="margin:.5rem 0 .8rem">Three parks.<br>One unforgettable week.</h1>
-      <p class="sub" style="color:#D8EEEB">Everglades &nbsp;·&nbsp; Biscayne &nbsp;·&nbsp; Dry Tortugas &nbsp;—&nbsp; December 2026</p>
+      <span class="eyebrow"><i class="fa-solid fa-crown"></i> See you at Fort Jefferson</span>
+      <h1 style="margin-top:1.1rem">Three parks.<br><span class="pop">One unforgettable week.</span></h1>
+      <p class="sub" style="margin-top:1.2rem;color:#fff;text-shadow:0 1px 0 rgba(14,44,57,.4)">Everglades &nbsp;·&nbsp; Biscayne &nbsp;·&nbsp; Dry Tortugas &nbsp;—&nbsp; December 2026</p>
     </div>
   </section>
 
